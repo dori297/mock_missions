@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[테스트] 명소 거리찾기 미션</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#f5f6f8; color:#111; margin:0; padding:16px; }
+  .wrap { max-width:480px; margin:0 auto; background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:16px; }
+  .badge { display:inline-block; font-size:11px; font-weight:600; background:#ecfdf5; color:#065f46; padding:3px 8px; border-radius:999px; margin-bottom:10px; }
+  h1 { font-size:17px; margin:0 0 10px; line-height:1.35; }
+  .box { background:#f9fafb; border-radius:10px; padding:12px; font-size:13px; line-height:1.5; margin-bottom:12px; }
+  .kw { font-weight:700; color:#1d4ed8; }
+  .btn { width:100%; padding:12px; border:0; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; margin-top:8px; }
+  .btn.primary { background:#2563eb; color:#fff; }
+  .btn.secondary { background:#e5e7eb; color:#111; }
+  .btn.outline { background:#fff; color:#2563eb; border:1px solid #2563eb; }
+  input { width:100%; box-sizing:border-box; padding:12px; border:1px solid #d1d5db; border-radius:10px; font-size:15px; margin-top:12px; }
+  input:disabled { background:#f3f4f6; color:#9ca3af; }
+  .result { margin-top:12px; font-size:14px; font-weight:600; }
+  .ok { color:#059669; }
+  .err { color:#dc2626; }
+  .back { display:inline-block; margin-top:14px; font-size:13px; color:#555; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .modal-box { background:#fff; border-radius:12px; padding:18px; max-width:360px; width:100%; }
+  .modal-box h3 { margin:0 0 8px; font-size:16px; }
+  .modal-box p { font-size:13px; color:#444; line-height:1.45; }
+</style>
+</head>
+<body>
+
+<div id="guide-modal" class="modal">
+  <div class="modal-box">
+    <h3>참여 방법 안내</h3>
+    <p>키워드 검색 → 하이원렌탈샵눈사람스키 클릭 → 하단 [주변] &gt; [명소] &gt; 두 번째 명소 클릭 → 도착지로 설정 → 출발지 확인 후 가장 빠른 도보 이동거리를 숫자만 입력해 제출합니다.</p>
+    <button id="skip-btn" type="button" class="btn secondary">건너뛰고 시작</button>
+  </div>
+</div>
+
+<div class="wrap" data-platform="rewardspace" data-template="NEW_ALLDAY_LANDMARK" data-mission-id="10">
+  <div class="badge">rewardspace · NEW_ALLDAY_LANDMARK</div>
+  <h1>[테스트] 명소 거리찾기 미션</h1>
+  <div class="box">
+    <div><strong>장소</strong> 하이원렌탈샵눈사람스키 (스키렌탈샵)</div>
+    <div><strong>검색어</strong> <span class="kw" id="keyword-text">하이원렌탈샵</span></div>
+    <div><strong>문제</strong> 하이원렌탈샵눈사람스키 → 고한생활체육공원(두 번째 명소) (가장 빠른 도보 이동거리 입력)</div>
+    <div><strong>경로/힌트</strong> 하이원렌탈샵눈사람스키 → 고한생활체육공원</div>
+  </div>
+  <button id="copy-btn" type="button" class="btn secondary">검색어 복사하기</button>
+  
+  <input id="answer-input" type="text" placeholder="정답을 입력해주세요" >
+  <button id="submit-btn" type="button" class="btn primary">정답 제출</button>
+  <div id="result" class="result"></div>
+  <a class="back" href="../../">← 목록으로</a>
+</div>
+<script type="application/json" id="mock-mission-data">{"id": "10", "platform": "rewardspace", "template": "NEW_ALLDAY_LANDMARK", "mission_type": "landmark", "title": "[테스트] 명소 거리찾기 미션", "masked_place": "하이원렌탈샵눈사람스키", "category": "스키렌탈샵", "keyword": "하이원렌탈샵", "question": "하이원렌탈샵눈사람스키 → 고한생활체육공원(두 번째 명소) (가장 빠른 도보 이동거리 입력)", "hint": "가장 빠른 도보 이동거리(m) 숫자만 입력", "route_text": "하이원렌탈샵눈사람스키 → 고한생활체육공원", "answer": "53655"}</script>
+<script>
+  const DATA = JSON.parse(document.getElementById("mock-mission-data").textContent);
+  const inputEl = document.getElementById("answer-input");
+  const resultEl = document.getElementById("result");
+  const skipBtn = document.getElementById("skip-btn");
+  const modalEl = document.getElementById("guide-modal");
+  const copyBtn = document.getElementById("copy-btn");
+  const goBtn = document.getElementById("go-btn");
+  const submitBtn = document.getElementById("submit-btn");
+
+  if (skipBtn && modalEl) {
+    skipBtn.addEventListener("click", () => { modalEl.style.display = "none"; });
+  }
+  copyBtn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(DATA.keyword); } catch (e) {}
+    resultEl.className = "result";
+    resultEl.textContent = "검색어를 복사했습니다.";
+    if (DATA.platform === "jsolcompany") {
+      inputEl.disabled = false;
+      inputEl.focus();
+    }
+  });
+  if (goBtn) {
+    goBtn.addEventListener("click", () => {
+      inputEl.disabled = false;
+      inputEl.focus();
+      resultEl.className = "result";
+      resultEl.textContent = "입력란이 활성화되었습니다.";
+    });
+  }
+  submitBtn.addEventListener("click", () => {
+    const ans = (inputEl.value || "").trim();
+    if (!ans) {
+      resultEl.className = "result err";
+      resultEl.textContent = "정답을 입력해 주세요.";
+      return;
+    }
+    if (ans === String(DATA.answer).trim()) {
+      resultEl.className = "result ok";
+      resultEl.textContent = "정답이에요! (테스트 적립 완료)";
+    } else {
+      resultEl.className = "result err";
+      resultEl.textContent = "오답입니다. (입력: " + ans + ")";
+    }
+  });
+</script>
+</body>
+</html>

@@ -27,7 +27,7 @@
 | 19 | crescendo · `fr5` (자전거 길찾기 거리) | https://dori297.github.io/mock_missions/crescendo/19/ | https://is.gd/OuNSfL | `1.2` |
 | 20 | rewardlab · `nplace_quiz_attractions` (주변 명소 이름) | https://dori297.github.io/mock_missions/rewardlab/20/ | https://is.gd/Cl2HPi | `상도근린공원` |
 | 21 | rewardmost · `nplace_quiz_attractions` (주변 명소 이름) | https://dori297.github.io/mock_missions/rewardmost/21/ | https://is.gd/N25Ktl | `강일근린공원` |
-| 22 | quizclick · `NAVER_PLACE_WALK_DISTANCE` (도보 거리) | https://dori297.github.io/mock_missions/quizclick/22/ | https://is.gd/xieWdx | `1.6` |
+| 22 | quizclick · `NAVER_PLACE_WALK_DISTANCE` (도보 거리) | https://dori297.github.io/mock_missions/quizclick/22/ | https://is.gd/xieWdx | `1.3` |
 | 23 | rewardmost · `nplace_keep_share` (저장/공유 미션) | https://dori297.github.io/mock_missions/rewardmost/23/ | https://is.gd/unwflM | `K7Q2` |
 | 24 | keywordquiz · `nshop_quiz_hashtag` (쇼핑 관련태그) | https://dori297.github.io/mock_missions/keywordquiz/24/ | https://is.gd/xLqHmh | `접이식등산스틱` |
 | 25 | jsolcompany · `nplace_quiz2` (주변 명소 이름) | https://dori297.github.io/mock_missions/jsolcompany/25/ | https://is.gd/gUTnRE | `중계근린공원` |

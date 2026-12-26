@@ -45,7 +45,7 @@
 | https://is.gd/OuNSfL | crescendo | `fr5` (자전거 길찾기 거리) | `1.2` |
 | https://is.gd/Cl2HPi | rewardlab | `nplace_quiz_attractions` (주변 명소 이름) | `상도근린공원` |
 | https://is.gd/N25Ktl | rewardmost | `nplace_quiz_attractions` (주변 명소 이름) | `강일근린공원` |
-| https://is.gd/xieWdx | quizclick | `NAVER_PLACE_WALK_DISTANCE` (도보 거리) | `1.6` |
+| https://is.gd/xieWdx | quizclick | `NAVER_PLACE_WALK_DISTANCE` (도보 거리) | `1.3` |
 | https://is.gd/unwflM | rewardmost | `nplace_keep_share` (저장/공유 미션) | `K7Q2` |
 | https://is.gd/xLqHmh | keywordquiz | `nshop_quiz_hashtag` (쇼핑 관련태그) | `접이식등산스틱` |
 | https://is.gd/gUTnRE | jsolcompany | `nplace_quiz2` (주변 명소 이름) | `중계근린공원` |
@@ -55,7 +55,7 @@
 | https://is.gd/6NTutu | rewardlab | `nplace_quiz_walk_route` (도보 걸음 수) | `864` |
 | https://is.gd/ZddqJb | keywordquiz | `NAVER_PLACE_NEARBY_PARKING` (주변 주차장) | `마곡나루공영주차장` |
 
-> 정답은 각 페이지의 `#mock-mission-data`에 있는 `answer` 값과 같습니다. 제출 시 `accept` 목록도 함께 허용됩니다 (5·6번은 `filterType=업체` URL, 8번은 `19,000`, 15·17·24·26번은 `#해시태그`, 16번은 `1,274`, 18·19·22번은 `2.6km`/`1.2km`/`1.6km`).
+> 정답은 각 페이지의 `#mock-mission-data`에 있는 `answer` 값과 같습니다. 제출 시 `accept` 목록도 함께 허용됩니다 (5·6번은 `filterType=업체` URL, 8번은 `19,000`, 15·17·24·26번은 `#해시태그`, 16번은 `1,274`, 18·19·22번은 `2.6km`/`1.2km`/`1.3km`).
 
 ## 원본 페이지 목록
 

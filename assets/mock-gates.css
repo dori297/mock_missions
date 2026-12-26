@@ -147,7 +147,7 @@ input:disabled { background: #f3f4f6; color: #9ca3af; }
 .app-banner-actions { display: flex; gap: 8px; align-items: stretch; }
 .app-banner-slot { flex: 1; min-width: 0; }
 .app-banner-actions .btn { margin-top: 0; font-size: 13px; padding: 10px 8px; flex: 1; }
-.app-banner-actions .app-banner-slot .btn { width: 100%; }
+.app-banner-actions .app-banner-slot .btn { width: 100%; flex: none; }
 
 /* 토스트 */
 .toast {
@@ -214,8 +214,9 @@ input:disabled { background: #f3f4f6; color: #9ca3af; }
 .decoy-banner[hidden] { display: none; }
 .decoy-banner-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
 .decoy-banner-actions { display: flex; gap: 8px; align-items: stretch; }
-.decoy-banner-actions .btn { margin-top: 0; font-size: 13px; }
-.decoy-banner-actions .app-banner-slot .btn { width: 100%; }
+.decoy-banner-actions .app-banner-slot { flex: 1; min-width: 0; }
+.decoy-banner-actions .btn { margin-top: 0; font-size: 13px; padding: 10px 8px; flex: 1; }
+.decoy-banner-actions .app-banner-slot .btn { width: 100%; flex: none; }
 .decoy-notice {
   background: #fff7ed;
   border: 1px solid #fed7aa;

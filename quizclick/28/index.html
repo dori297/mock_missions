@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>[테스트] 퀴즈클릭 쇼핑 상품번호 미션</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#f5f6f8; color:#111; margin:0; padding:16px; }
+  .wrap { max-width:480px; margin:0 auto; background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:16px; }
+  .wrap[hidden] { display:none; }
+  .badge { display:inline-block; font-size:11px; font-weight:600; background:#ecfdf5; color:#065f46; padding:3px 8px; border-radius:999px; margin-bottom:10px; }
+  h1 { font-size:17px; margin:0 0 10px; line-height:1.35; }
+  .box { background:#f9fafb; border-radius:10px; padding:12px; font-size:13px; line-height:1.5; margin-bottom:12px; }
+  .kw { font-weight:700; color:#1d4ed8; }
+  .steps { margin:6px 0 0; padding-left:18px; font-size:12.5px; line-height:1.55; color:#374151; }
+  .note { margin-top:8px; font-size:12px; color:#6b7280; }
+  .btn { width:100%; padding:12px; border:0; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; margin-top:8px; }
+  .btn.primary { background:#2563eb; color:#fff; }
+  .btn.secondary { background:#e5e7eb; color:#111; }
+  .btn.outline { background:#fff; color:#2563eb; border:1px solid #2563eb; }
+  input { width:100%; box-sizing:border-box; padding:12px; border:1px solid #d1d5db; border-radius:10px; font-size:15px; margin-top:12px; }
+  input:disabled { background:#f3f4f6; color:#9ca3af; }
+  .result { margin-top:12px; font-size:14px; font-weight:600; }
+  .ok { color:#059669; }
+  .err { color:#dc2626; }
+  .faq { margin-top:12px; padding-top:10px; border-top:1px solid #f3f4f6; font-size:12.5px; color:#6b7280; }
+  .back { display:inline-block; margin-top:14px; font-size:13px; color:#555; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; padding:16px; }
+  .modal-box { background:#fff; border-radius:12px; padding:18px; max-width:360px; width:100%; }
+  .modal-box h3 { margin:0 0 8px; font-size:16px; }
+  .modal-box p { font-size:13px; color:#444; line-height:1.45; }
+  .done { text-align:center; padding:22px 6px 10px; }
+  .done-check { width:56px; height:56px; border-radius:50%; background:#dcfce7; color:#16a34a; font-size:30px; font-weight:700; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; }
+  .done-title { font-size:17px; font-weight:700; margin-bottom:6px; }
+  .done-sub { font-size:13px; color:#555; margin-bottom:12px; }
+</style>
+</head>
+<body>
+<div id="guide-modal" class="modal">
+  <div class="modal-box">
+    <h3>참여 방법 안내</h3>
+    <p>키워드 복사하기 → 검색하러 가기 → 네이버에서 미션 상품 클릭 → 구매 추가정보에서 상품번호를 확인해 입력해 제출합니다.</p>
+    <button id="skip-btn" type="button" class="btn secondary">건너뛰고 시작</button>
+  </div>
+</div>
+<div id="mission-view" class="wrap" data-platform="quizclick" data-template="nshop_quiz" data-mission-id="28">
+  <div class="badge">quizclick · nshop_quiz</div>
+  <h1>[테스트] 퀴즈클릭 쇼핑 상품번호 미션</h1>
+  <div class="box">
+    <div><strong>장소</strong> 초경량 캠핑 의자 접이식 릴렉스 체어 0000 (캠핑/레저&gt;캠핑의자)</div>
+    <div><strong>검색어</strong> <span class="kw" id="keyword-text">캠핑 접이식 의자</span></div>
+    <div><strong>문제</strong> 상품번호를 입력해 주세요</div>
+    <div><strong>경로/힌트</strong> 스마트스토어 상품 5371902846 (34,900원) · 상품 상세의 상품번호 전체</div>
+    <ol class="steps">
+      <li>키워드 복사하기 클릭 → 검색하러 가기 클릭</li>
+      <li>네이버에서 미션 상품 찾아 클릭</li>
+      <li>구매 추가정보에서 상품번호 확인</li>
+      <li>상품번호를 정답 입력란에 제출</li>
+    </ol>
+    <div class="note">정확한 정답을 입력해야 포인트가 지급됩니다 · 정답은 한 번만 제출 가능합니다</div>
+  </div>
+  <button id="copy-btn" type="button" class="btn secondary">키워드 복사하기</button>
+  <input id="answer-input" type="text" placeholder="상품번호를 입력해 주세요">
+  <button id="submit-btn" type="button" class="btn primary">정답 제출하기</button>
+  <div id="result" class="result"></div>
+
+  <a class="back" href="../../">← 목록으로</a>
+</div>
+<div id="done-view" class="wrap" hidden>
+  <div class="badge">quizclick · nshop_quiz</div>
+  <div class="done">
+    <div class="done-check">✓</div>
+    <div class="done-title">미션 성공!</div>
+    <div class="done-sub">포인트가 지급되었어요! (테스트 적립 완료)</div>
+    <button id="retry-btn" type="button" class="btn secondary">다시 확인하기</button>
+  </div>
+  <a class="back" href="../../">← 목록으로</a>
+</div>
+<script type="application/json" id="mock-mission-data">{"id": "28", "platform": "quizclick", "template": "nshop_quiz", "mission_type": "shopping_quiz", "title": "[테스트] 퀴즈클릭 쇼핑 상품번호 미션", "masked_place": "초경량 캠핑 의자 접이식 릴렉스 체어 0000", "full_place": "초경량 캠핑 의자 접이식 릴렉스 체어 수납가방 포함", "category": "캠핑/레저>캠핑의자", "keyword": "캠핑 접이식 의자", "question": "상품번호를 입력해 주세요", "hint": "키워드 검색 → 미션 상품 클릭 → 구매 추가정보에서 상품번호를 확인해 입력", "route_text": "스마트스토어 상품 5371902846 (34,900원) · 상품번호 전체", "answer": "5371902846", "accept": ["5371902846"]}</script>
+<script>
+  const DATA = JSON.parse(document.getElementById("mock-mission-data").textContent);
+  const missionView = document.getElementById("mission-view");
+  const doneView = document.getElementById("done-view");
+  const inputEl = document.getElementById("answer-input");
+  const resultEl = document.getElementById("result");
+  const skipBtn = document.getElementById("skip-btn");
+  const modalEl = document.getElementById("guide-modal");
+  const copyBtn = document.getElementById("copy-btn");
+  const submitBtn = document.getElementById("submit-btn");
+  const retryBtn = document.getElementById("retry-btn");
+
+  if (skipBtn && modalEl) {
+    skipBtn.addEventListener("click", () => { modalEl.style.display = "none"; });
+  }
+  copyBtn.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(DATA.keyword); } catch (e) {}
+    resultEl.className = "result";
+    resultEl.textContent = (DATA.platform === "jsolcompany" ? "검색어를 복사했습니다." : "키워드를 복사했습니다.");
+    inputEl.disabled = false;
+    inputEl.focus();
+  });
+  function normalize(v) {
+    let s = String(v == null ? "" : v).trim();
+    try { s = decodeURIComponent(s).trim(); } catch (e) {}
+    return s;
+  }
+  function isCorrect(ans) {
+    const accepts = Array.isArray(DATA.accept) && DATA.accept.length ? DATA.accept : [DATA.answer];
+    const na = normalize(ans);
+    return accepts.some((a) => String(a).trim() === ans || normalize(a) === na);
+  }
+  submitBtn.addEventListener("click", () => {
+    const ans = (inputEl.value || "").trim();
+    if (!ans) {
+      resultEl.className = "result err";
+      resultEl.textContent = "정답을 입력해 주세요.";
+      return;
+    }
+    if (isCorrect(ans)) {
+      resultEl.className = "result ok";
+      resultEl.textContent = "정답이에요! (테스트 적립 완료)";
+      missionView.hidden = true;
+      doneView.hidden = false;
+    } else {
+      resultEl.className = "result err";
+      resultEl.textContent = "오답입니다. (입력: " + ans + ")";
+    }
+  });
+  retryBtn.addEventListener("click", () => {
+    doneView.hidden = true;
+    missionView.hidden = false;
+    inputEl.value = "";
+    inputEl.disabled = (DATA.platform === "jsolcompany");
+    resultEl.className = "result";
+    resultEl.textContent = "";
+  });
+</script>
+</body>
+</html>

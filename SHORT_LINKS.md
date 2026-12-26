@@ -1,4 +1,4 @@
-# mock_missions 단축주소 리스트 (15건)
+# mock_missions 단축주소 리스트 (30건)
 
 - 배포 주소: https://dori297.github.io/mock_missions/
 - 단축주소: is.gd (이미 생성·검증 완료된 값 — 재발급 금지, 아래 값 그대로 사용)
@@ -21,8 +21,23 @@
 | 13 | jsolcompany · `nplace_quiz2` (자전거 길찾기 km) | https://dori297.github.io/mock_missions/jsolcompany/13/ | https://is.gd/o19Ovm | `308` |
 | 14 | jsolcompany · `nplace_quiz2` (명소 걸음 수) | https://dori297.github.io/mock_missions/jsolcompany/14/ | https://is.gd/bTTqsC | `394` |
 | 15 | rewardmost · `nshop_quiz_hashtag` (관련태그 2번째) | https://dori297.github.io/mock_missions/rewardmost/15/ | https://is.gd/ZvpdJO | `어린이터치장갑` |
+| 16 | rewardmost · `nplace_quiz` (도보 걸음 수) | https://dori297.github.io/mock_missions/rewardmost/16/ | https://is.gd/1JEaEh | `1274` |
+| 17 | rewardlab · `nshop_quiz_hashtag` (관련태그 1번째) | https://dori297.github.io/mock_missions/rewardlab/17/ | https://is.gd/6vpg8g | `무선청소기거치대` |
+| 18 | rewardmost · `nplace_quiz_bike_route_test` (자전거 길찾기 km) | https://dori297.github.io/mock_missions/rewardmost/18/ | https://is.gd/fG3hsZ | `2.6` |
+| 19 | crescendo · `fr5` (자전거 길찾기 거리) | https://dori297.github.io/mock_missions/crescendo/19/ | https://is.gd/OuNSfL | `1.2` |
+| 20 | rewardlab · `nplace_quiz_attractions` (주변 명소 이름) | https://dori297.github.io/mock_missions/rewardlab/20/ | https://is.gd/Cl2HPi | `상도근린공원` |
+| 21 | rewardmost · `nplace_quiz_attractions` (주변 명소 이름) | https://dori297.github.io/mock_missions/rewardmost/21/ | https://is.gd/N25Ktl | `강일근린공원` |
+| 22 | quizclick · `NAVER_PLACE_WALK_DISTANCE` (도보 거리) | https://dori297.github.io/mock_missions/quizclick/22/ | https://is.gd/xieWdx | `1.6` |
+| 23 | rewardmost · `nplace_keep_share` (저장/공유 미션) | https://dori297.github.io/mock_missions/rewardmost/23/ | https://is.gd/unwflM | `K7Q2` |
+| 24 | keywordquiz · `nshop_quiz_hashtag` (쇼핑 관련태그) | https://dori297.github.io/mock_missions/keywordquiz/24/ | https://is.gd/xLqHmh | `접이식등산스틱` |
+| 25 | jsolcompany · `nplace_quiz2` (주변 명소 이름) | https://dori297.github.io/mock_missions/jsolcompany/25/ | https://is.gd/gUTnRE | `중계근린공원` |
+| 26 | toktokquiz · `nshop_quiz_hashtag` (쇼핑 관련태그) | https://dori297.github.io/mock_missions/toktokquiz/26/ | https://is.gd/riWyaG | `실리콘에어프라이어용기` |
+| 27 | rewardmost · `nplace_quiz_postcode` (우편번호 5자리) | https://dori297.github.io/mock_missions/rewardmost/27/ | https://is.gd/MvhWUg | `13561` |
+| 28 | quizclick · `nshop_quiz` (쇼핑 상품번호) | https://dori297.github.io/mock_missions/quizclick/28/ | https://is.gd/7t3erb | `5371902846` |
+| 29 | rewardlab · `nplace_quiz_walk_route` (도보 걸음 수) | https://dori297.github.io/mock_missions/rewardlab/29/ | https://is.gd/6NTutu | `864` |
+| 30 | keywordquiz · `NAVER_PLACE_NEARBY_PARKING` (주변 주차장) | https://dori297.github.io/mock_missions/keywordquiz/30/ | https://is.gd/ZddqJb | `마곡나루공영주차장` |
 
-## 복붙용 단축주소 (1~15)
+## 복붙용 단축주소 (1~30)
 
 ```
 https://is.gd/4UDPKm
@@ -40,4 +55,19 @@ https://is.gd/0pt3M5
 https://is.gd/o19Ovm
 https://is.gd/bTTqsC
 https://is.gd/ZvpdJO
+https://is.gd/1JEaEh
+https://is.gd/6vpg8g
+https://is.gd/fG3hsZ
+https://is.gd/OuNSfL
+https://is.gd/Cl2HPi
+https://is.gd/N25Ktl
+https://is.gd/xieWdx
+https://is.gd/unwflM
+https://is.gd/xLqHmh
+https://is.gd/gUTnRE
+https://is.gd/riWyaG
+https://is.gd/MvhWUg
+https://is.gd/7t3erb
+https://is.gd/6NTutu
+https://is.gd/ZddqJb
 ```

@@ -15,12 +15,12 @@
 
 | 파일 | 설명 |
 |---|---|
-| [`index.html`](./index.html) | 전체 미션 카드 목록 (15건) |
+| [`index.html`](./index.html) | 전체 미션 카드 목록 (30건) |
 | [`SHORT_LINKS.md`](./SHORT_LINKS.md) | 단축링크·원본 URL·테스트 정답 정리표 |
-| [`short_links.txt`](./short_links.txt) | 단축주소 15개 (한 줄에 하나씩, 복붙용) |
+| [`short_links.txt`](./short_links.txt) | 단축주소 30개 (한 줄에 하나씩, 복붙용) |
 | `<사이트>/<번호>/index.html` | 개별 모의 미션 페이지. 페이지 안 `#mock-mission-data` JSON에 `answer`·`accept` 값이 들어 있습니다. |
 
-## 가상미션 목록 (15건)
+## 가상미션 목록 (30건)
 
 | 단축링크 | 사이트 | 유형 | 정답 |
 |---|---|---|---|
@@ -39,8 +39,23 @@
 | https://is.gd/o19Ovm | jsolcompany | `nplace_quiz2` (자전거 길찾기 km) | `308` |
 | https://is.gd/bTTqsC | jsolcompany | `nplace_quiz2` (명소 걸음 수) | `394` |
 | https://is.gd/ZvpdJO | rewardmost | `nshop_quiz_hashtag` (관련태그 2번째) | `어린이터치장갑` |
+| https://is.gd/1JEaEh | rewardmost | `nplace_quiz` (도보 걸음 수) | `1274` |
+| https://is.gd/6vpg8g | rewardlab | `nshop_quiz_hashtag` (관련태그 1번째) | `무선청소기거치대` |
+| https://is.gd/fG3hsZ | rewardmost | `nplace_quiz_bike_route_test` (자전거 길찾기 km) | `2.6` |
+| https://is.gd/OuNSfL | crescendo | `fr5` (자전거 길찾기 거리) | `1.2` |
+| https://is.gd/Cl2HPi | rewardlab | `nplace_quiz_attractions` (주변 명소 이름) | `상도근린공원` |
+| https://is.gd/N25Ktl | rewardmost | `nplace_quiz_attractions` (주변 명소 이름) | `강일근린공원` |
+| https://is.gd/xieWdx | quizclick | `NAVER_PLACE_WALK_DISTANCE` (도보 거리) | `1.6` |
+| https://is.gd/unwflM | rewardmost | `nplace_keep_share` (저장/공유 미션) | `K7Q2` |
+| https://is.gd/xLqHmh | keywordquiz | `nshop_quiz_hashtag` (쇼핑 관련태그) | `접이식등산스틱` |
+| https://is.gd/gUTnRE | jsolcompany | `nplace_quiz2` (주변 명소 이름) | `중계근린공원` |
+| https://is.gd/riWyaG | toktokquiz | `nshop_quiz_hashtag` (쇼핑 관련태그) | `실리콘에어프라이어용기` |
+| https://is.gd/MvhWUg | rewardmost | `nplace_quiz_postcode` (우편번호 5자리) | `13561` |
+| https://is.gd/7t3erb | quizclick | `nshop_quiz` (쇼핑 상품번호) | `5371902846` |
+| https://is.gd/6NTutu | rewardlab | `nplace_quiz_walk_route` (도보 걸음 수) | `864` |
+| https://is.gd/ZddqJb | keywordquiz | `NAVER_PLACE_NEARBY_PARKING` (주변 주차장) | `마곡나루공영주차장` |
 
-> 정답은 각 페이지의 `#mock-mission-data`에 있는 `answer` 값과 같습니다. 제출 시 `accept` 목록도 함께 허용됩니다 (5·6번은 `filterType=업체` URL, 8번은 `19,000`, 15번은 `#어린이터치장갑`).
+> 정답은 각 페이지의 `#mock-mission-data`에 있는 `answer` 값과 같습니다. 제출 시 `accept` 목록도 함께 허용됩니다 (5·6번은 `filterType=업체` URL, 8번은 `19,000`, 15·17·24·26번은 `#해시태그`, 16번은 `1,274`, 18·19·22번은 `2.6km`/`1.2km`/`1.6km`).
 
 ## 원본 페이지 목록
 
@@ -61,6 +76,21 @@
 | 13 | https://dori297.github.io/mock_missions/jsolcompany/13/ |
 | 14 | https://dori297.github.io/mock_missions/jsolcompany/14/ |
 | 15 | https://dori297.github.io/mock_missions/rewardmost/15/ |
+| 16 | https://dori297.github.io/mock_missions/rewardmost/16/ |
+| 17 | https://dori297.github.io/mock_missions/rewardlab/17/ |
+| 18 | https://dori297.github.io/mock_missions/rewardmost/18/ |
+| 19 | https://dori297.github.io/mock_missions/crescendo/19/ |
+| 20 | https://dori297.github.io/mock_missions/rewardlab/20/ |
+| 21 | https://dori297.github.io/mock_missions/rewardmost/21/ |
+| 22 | https://dori297.github.io/mock_missions/quizclick/22/ |
+| 23 | https://dori297.github.io/mock_missions/rewardmost/23/ |
+| 24 | https://dori297.github.io/mock_missions/keywordquiz/24/ |
+| 25 | https://dori297.github.io/mock_missions/jsolcompany/25/ |
+| 26 | https://dori297.github.io/mock_missions/toktokquiz/26/ |
+| 27 | https://dori297.github.io/mock_missions/rewardmost/27/ |
+| 28 | https://dori297.github.io/mock_missions/quizclick/28/ |
+| 29 | https://dori297.github.io/mock_missions/rewardlab/29/ |
+| 30 | https://dori297.github.io/mock_missions/keywordquiz/30/ |
 
 ## 주의사항
 

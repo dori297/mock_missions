@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>모의 검색 결과 페이지 (테스트용)</title>
+<link rel="stylesheet" href="./assets/mock-gates.css">
+</head>
+<body data-page="decoy">
+<div class="wrap" id="decoy-root">
+  <div class="decoy-topbar">
+    <span class="badge">모의 검색 결과 · 테스트용 · 외부 요청 없음</span>
+    <span class="badge" id="decoy-mission-badge" hidden></span>
+  </div>
+  <h1>모의 검색 결과 페이지 (테스트용)</h1>
+
+  <div class="decoy-search" role="search">
+    <span class="decoy-logo" aria-hidden="true">N</span>
+    <span class="decoy-q" id="decoy-q">검색어</span>
+  </div>
+
+  <div class="decoy-banner" id="decoy-app-banner">
+    <div class="decoy-banner-title">네이버 앱에서 보기</div>
+    <div class="decoy-banner-actions">
+      <div class="app-banner-slot" id="decoy-open-slot"></div>
+      <button id="decoy-web-btn" type="button" class="btn outline">웹에서 계속</button>
+    </div>
+  </div>
+
+  <div class="decoy-notice">
+    원래 미션 탭으로 돌아가세요. 이 탭은 새 탭으로 열린 모의 검색 결과입니다.
+    <button id="decoy-close-btn" type="button" class="btn secondary">탭 닫기 (window.close 시도)</button>
+    <div class="decoy-close-hint" id="decoy-close-hint" hidden>브라우저가 자동 닫기를 막았어요. 이 탭을 직접 닫고 원래 미션 탭으로 돌아가 주세요.</div>
+  </div>
+
+  <div class="decoy-results-title" id="decoy-results-title">모의 검색 결과</div>
+  <div id="decoy-results"></div>
+
+  <div class="decoy-footer">
+    테스트·디버깅 전용 모의 페이지입니다. 실제 네이버 검색 결과·광고·추적·외부 요청이 없습니다.<br>
+    기본값은 모의 동작이며, 주소 뒤에 <code>?real_intent=1</code> 을 붙일 때만 "네이버 앱에서 보기" 버튼에 실제 <code>intent://</code> 링크가 연결됩니다.
+  </div>
+</div>
+<script src="./assets/mock-gates.js" defer></script>
+</body>
+</html>

@@ -4,32 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 명소 거리찾기 미션</title>
-<style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background:#f5f6f8; color:#111; margin:0; padding:16px; }
-  .wrap { max-width:480px; margin:0 auto; background:#fff; border:1px solid #e5e7eb; border-radius:14px; padding:16px; }
-  .badge { display:inline-block; font-size:11px; font-weight:600; background:#ecfdf5; color:#065f46; padding:3px 8px; border-radius:999px; margin-bottom:10px; }
-  h1 { font-size:17px; margin:0 0 10px; line-height:1.35; }
-  .box { background:#f9fafb; border-radius:10px; padding:12px; font-size:13px; line-height:1.5; margin-bottom:12px; }
-  .kw { font-weight:700; color:#1d4ed8; }
-  .btn { width:100%; padding:12px; border:0; border-radius:10px; font-size:14px; font-weight:600; cursor:pointer; margin-top:8px; }
-  .btn.primary { background:#2563eb; color:#fff; }
-  .btn.secondary { background:#e5e7eb; color:#111; }
-  .btn.outline { background:#fff; color:#2563eb; border:1px solid #2563eb; }
-  input { width:100%; box-sizing:border-box; padding:12px; border:1px solid #d1d5db; border-radius:10px; font-size:15px; margin-top:12px; }
-  input:disabled { background:#f3f4f6; color:#9ca3af; }
-  .result { margin-top:12px; font-size:14px; font-weight:600; }
-  .ok { color:#059669; }
-  .err { color:#dc2626; }
-  .back { display:inline-block; margin-top:14px; font-size:13px; color:#555; }
-  .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; padding:16px; }
-  .modal-box { background:#fff; border-radius:12px; padding:18px; max-width:360px; width:100%; }
-  .modal-box h3 { margin:0 0 8px; font-size:16px; }
-  .modal-box p { font-size:13px; color:#444; line-height:1.45; }
-</style>
+<link rel="stylesheet" href="../../assets/mock-gates.css">
 </head>
 <body>
 
-<div class="wrap" data-platform="rewardspace" data-template="NEW_ALLDAY_LANDMARK" data-mission-id="3">
+<div id="guide-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+  <div class="modal-box">
+    <button id="guide-close-btn" type="button" class="modal-x" aria-label="닫기">×</button>
+    <h3 id="guide-title">참여 방법 안내</h3>
+    <p>키워드 복사하기 → 네이버에서 검색 → 장소 선택 → 주변 &gt; 명소에서 힌트 명소 확인 → 길찾기에서 가장 빠른 도보 이동거리(m)를 숫자만 입력해 제출합니다.</p>
+    <div class="modal-actions">
+      <button id="skip-btn" type="button" class="btn secondary">건너뛰기</button>
+    </div>
+  </div>
+</div>
+<div id="mission-view" class="wrap" data-platform="rewardspace" data-template="NEW_ALLDAY_LANDMARK" data-mission-id="3">
+  <p class="option-note">테스트 옵션: 주소 뒤에 <code>?real_intent=1</code>을 붙이면 앱 실행 유도 버튼이 실제 <code>intent://</code> 링크로 동작합니다. (기본값은 모의 동작)</p>
   <div class="badge">rewardspace · NEW_ALLDAY_LANDMARK</div>
   <h1>[테스트] 명소 거리찾기 미션</h1>
   <div class="box">
@@ -38,59 +28,25 @@
     <div><strong>문제</strong> 박민호 간장게장 연구소 → 라이프온천(세 번째 명소) (가장 빠른 도보 이동거리 입력)</div>
     <div><strong>경로/힌트</strong> 박민호 간장게장 연구소 → 라이프온천</div>
   </div>
-  <button id="copy-btn" type="button" class="btn secondary">검색어 복사하기</button>
+  <button id="copy-btn" type="button" class="btn secondary">키워드 복사하기</button>
+  <button id="go-btn" type="button" class="btn outline" disabled>미션 하러 가기</button>
   
-  <input id="answer-input" type="text" placeholder="정답을 입력해주세요" >
+  <input id="answer-input" type="text" placeholder="정답을 입력해주세요" disabled>
   <button id="submit-btn" type="button" class="btn primary">정답 제출</button>
   <div id="result" class="result"></div>
   <a class="back" href="../../">← 목록으로</a>
 </div>
+<div id="done-view" class="wrap" hidden>
+  <div class="badge">rewardspace · NEW_ALLDAY_LANDMARK</div>
+  <div class="done">
+    <div class="done-check">✓</div>
+    <div class="done-title">미션 성공!</div>
+    <div class="done-sub">포인트가 지급되었어요! (테스트 적립 완료)</div>
+    <button id="retry-btn" type="button" class="btn secondary">다시 확인하기</button>
+  </div>
+  <a class="back" href="../../">← 목록으로</a>
+</div>
 <script type="application/json" id="mock-mission-data">{"id": "3", "platform": "rewardspace", "template": "NEW_ALLDAY_LANDMARK", "mission_type": "landmark", "title": "[테스트] 명소 거리찾기 미션", "masked_place": "박민호 간장게장 연구소", "category": "한식", "keyword": "박민호 간장게장 연구소", "question": "박민호 간장게장 연구소 → 라이프온천(세 번째 명소) (가장 빠른 도보 이동거리 입력)", "hint": "가장 빠른 도보 이동거리(m) 숫자만 입력", "route_text": "박민호 간장게장 연구소 → 라이프온천", "answer": "783"}</script>
-<script>
-  const DATA = JSON.parse(document.getElementById("mock-mission-data").textContent);
-  const inputEl = document.getElementById("answer-input");
-  const resultEl = document.getElementById("result");
-  const skipBtn = document.getElementById("skip-btn");
-  const modalEl = document.getElementById("guide-modal");
-  const copyBtn = document.getElementById("copy-btn");
-  const goBtn = document.getElementById("go-btn");
-  const submitBtn = document.getElementById("submit-btn");
-
-  if (skipBtn && modalEl) {
-    skipBtn.addEventListener("click", () => { modalEl.style.display = "none"; });
-  }
-  copyBtn.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(DATA.keyword); } catch (e) {}
-    resultEl.className = "result";
-    resultEl.textContent = "검색어를 복사했습니다.";
-    if (DATA.platform === "jsolcompany") {
-      inputEl.disabled = false;
-      inputEl.focus();
-    }
-  });
-  if (goBtn) {
-    goBtn.addEventListener("click", () => {
-      inputEl.disabled = false;
-      inputEl.focus();
-      resultEl.className = "result";
-      resultEl.textContent = "입력란이 활성화되었습니다.";
-    });
-  }
-  submitBtn.addEventListener("click", () => {
-    const ans = (inputEl.value || "").trim();
-    if (!ans) {
-      resultEl.className = "result err";
-      resultEl.textContent = "정답을 입력해 주세요.";
-      return;
-    }
-    if (ans === String(DATA.answer).trim()) {
-      resultEl.className = "result ok";
-      resultEl.textContent = "정답이에요! (테스트 적립 완료)";
-    } else {
-      resultEl.className = "result err";
-      resultEl.textContent = "오답입니다. (입력: " + ans + ")";
-    }
-  });
-</script>
+<script src="../../assets/mock-gates.js" defer></script>
 </body>
 </html>

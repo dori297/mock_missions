@@ -1,0 +1,58 @@
+# mock_missions
+
+리워드 앱테크 미션 자동화·파싱·브라우저 제출 흐름을 **실제 적립·어뷰징 위험 없이** 안전하게 테스트하기 위한 정적 모의 미션 모음입니다.
+
+- GitHub Pages로 호스팅되는 순수 정적 HTML 페이지입니다.
+- 개인정보·토큰·외부 요청이 없습니다.
+- 실제 네이버 적립/리워드와 무관한 **테스트·디버깅 전용** 페이지입니다.
+
+## 배포 주소
+
+- 메인: https://dori297.github.io/mock_missions/
+- 개별 미션: `https://dori297.github.io/mock_missions/<사이트>/<번호>/`
+
+## 구성 파일
+
+| 파일 | 설명 |
+|---|---|
+| [`index.html`](./index.html) | 전체 미션 카드 목록 (10건) |
+| [`SHORT_LINKS.md`](./SHORT_LINKS.md) | 단축링크·원본 URL·테스트 정답 정리표 |
+| [`short_links.txt`](./short_links.txt) | 단축주소 10개 (한 줄에 하나씩, 복붙용) |
+| `<사이트>/<번호>/index.html` | 개별 모의 미션 페이지. 페이지 안 `#mock-mission-data` JSON에 `answer`·`accept` 값이 들어 있습니다. |
+
+## 가상미션 목록 (10건)
+
+| 단축링크 | 사이트 | 유형 | 정답 |
+|---|---|---|---|
+| https://is.gd/4UDPKm | jsolcompany | `nplace_quiz2` (명소 걸음 수) | `954` |
+| https://is.gd/P7QJjb | rewardmost | `nplace_quiz_bus_stop` (정류장 거리) | `110` |
+| https://is.gd/v57o35 | rewardspace | `NEW_ALLDAY_LANDMARK` (세 번째 명소 도보) | `783` |
+| https://is.gd/WXzBlj | crescendo | `findRoad` (길찾기) | `104` |
+| https://is.gd/fHhCUm | crescendo | `findBusStop` (버스정류장 URL) | `https://m.place.naver.com/place/1852160056/location?filterType=%EC%97%85%EC%B2%B4&filter=transportation` |
+| https://is.gd/409mQR | crescendo | `sv4` (저장+주변정류장 URL) | `https://m.place.naver.com/place/1254425064/location?filterType=%EC%97%85%EC%B2%B4&filter=transportation` |
+| https://is.gd/C1vAUJ | cashplanbv | `NAVER_PLACE_ATTRACTION_DISTANCE_QUIZ` (명소 걸음 수) | `1898` |
+| https://is.gd/swK8mz | cashplanbv | `NAVER_PLACE_MENU_PRICE_QUIZ` (메뉴가격) | `19000` |
+| https://is.gd/fT22m7 | luckio | `find_n_shopping_tags` (쇼핑 태그) | `소형히터` |
+| https://is.gd/a5dB8H | rewardspace | `NEW_ALLDAY_LANDMARK` (두 번째 명소 도보) | `53655` |
+
+> 정답은 각 페이지의 `#mock-mission-data`에 있는 `answer` 값과 같습니다. 제출 시 `accept` 목록도 함께 허용됩니다 (5·6번은 `filterType=업체` URL, 8번은 `19,000`).
+
+## 원본 페이지 목록
+
+| # | 원본 페이지 |
+|---|---|
+| 1 | https://dori297.github.io/mock_missions/jsolcompany/1/ |
+| 2 | https://dori297.github.io/mock_missions/rewardmost/2/ |
+| 3 | https://dori297.github.io/mock_missions/rewardspace/3/ |
+| 4 | https://dori297.github.io/mock_missions/crescendo/4/ |
+| 5 | https://dori297.github.io/mock_missions/crescendo/5/ |
+| 6 | https://dori297.github.io/mock_missions/crescendo/6/ |
+| 7 | https://dori297.github.io/mock_missions/cashplanbv/7/ |
+| 8 | https://dori297.github.io/mock_missions/cashplanbv/8/ |
+| 9 | https://dori297.github.io/mock_missions/luckio/9/ |
+| 10 | https://dori297.github.io/mock_missions/rewardspace/10/ |
+
+## 주의사항
+
+- 테스트·디버깅 전용이며 실제 네이버 적립/리워드와 무관합니다.
+- 단축링크는 이미 생성·검증된 `is.gd` 주소입니다. 재발급하지 말고 위 값을 그대로 사용하세요.

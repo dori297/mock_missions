@@ -47,7 +47,7 @@
       appWeb: "웹에서 계속"
     },
     rewardspace: {
-      copyVerb: "검색어",
+      copyVerb: "키워드",
       skipLabel: "건너뛰기",
       goLabel: "미션 하러 가기",
       goMode: "modal",
@@ -103,7 +103,7 @@
       tutorial: false
     },
     crescendo: {
-      copyVerb: "검색어",
+      copyVerb: "키워드",
       skipLabel: "건너뛰기",
       goLabel: "미션 시작하기",
       goMode: "modal",

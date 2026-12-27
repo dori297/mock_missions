@@ -73,7 +73,7 @@
 | https://is.gd/MvhWUg | rewardmost | `nplace_quiz_postcode` (우편번호 5자리) | `13561` |
 | https://is.gd/7t3erb | quizclick | `nshop_quiz` (쇼핑 상품번호) | `5371902846` |
 | https://is.gd/6NTutu | rewardlab | `nplace_quiz_walk_route` (도보 걸음 수) | `864` |
-| https://is.gd/ZddqJb | keywordquiz | `NAVER_PLACE_NEARBY_PARKING` (주변 주차장) | `마곡나루공영주차장` |
+| https://is.gd/ZddqJb | keywordquiz | `NAVER_PLACE_NEARBY_PARKING` (주변 주차장) | `한국경제신문주차장` |
 
 > 정답은 각 페이지의 `#mock-mission-data`에 있는 `answer` 값과 같습니다. 제출 시 `accept` 목록도 함께 허용됩니다 (5·6번은 `filterType=업체` URL, 8번은 `19,000`, 15·17·24·26번은 `#해시태그`, 16번은 `1,274`, 18·19·22번은 `2.6km`/`1.2km`/`1.3km`).
 

@@ -35,7 +35,7 @@
 | 27 | rewardmost · `nplace_quiz_postcode` (우편번호 5자리) | https://dori297.github.io/mock_missions/rewardmost/27/ | https://is.gd/MvhWUg | `13561` |
 | 28 | quizclick · `nshop_quiz` (쇼핑 상품번호) | https://dori297.github.io/mock_missions/quizclick/28/ | https://is.gd/7t3erb | `5371902846` |
 | 29 | rewardlab · `nplace_quiz_walk_route` (도보 걸음 수) | https://dori297.github.io/mock_missions/rewardlab/29/ | https://is.gd/6NTutu | `864` |
-| 30 | keywordquiz · `NAVER_PLACE_NEARBY_PARKING` (주변 주차장) | https://dori297.github.io/mock_missions/keywordquiz/30/ | https://is.gd/ZddqJb | `마곡나루공영주차장` |
+| 30 | keywordquiz · `NAVER_PLACE_NEARBY_PARKING` (주변 주차장) | https://dori297.github.io/mock_missions/keywordquiz/30/ | https://is.gd/ZddqJb | `한국경제신문주차장` |
 
 ## 복붙용 단축주소 (1~30)
 

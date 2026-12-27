@@ -20,6 +20,7 @@
 | [`assets/mock-gates.css`](./assets/mock-gates.css) · [`assets/mock-gates.js`](./assets/mock-gates.js) | 30건 공통 모바일 게이트 스타일·스크립트 |
 | [`SHORT_LINKS.md`](./SHORT_LINKS.md) | 단축링크·원본 URL·테스트 정답 정리표 |
 | [`short_links.txt`](./short_links.txt) | 단축주소 30개 (한 줄에 하나씩, 복붙용) |
+| [`short_links_real_intent.txt`](./short_links_real_intent.txt) | `?real_intent=1` 테스트용 단축주소 10개 (한 줄에 하나씩, 복붙용) |
 | `<사이트>/<번호>/index.html` | 개별 모의 미션 페이지. 페이지 안 `#mock-mission-data` JSON에 `answer`·`accept` 값이 들어 있습니다. |
 
 ## 모바일 게이트 재현 구조
@@ -115,3 +116,35 @@
 
 - 테스트·디버깅 전용이며 실제 네이버 적립/리워드와 무관합니다.
 - 단축링크는 이미 생성·검증된 `is.gd` 주소입니다. 재발급하지 말고 위 값을 그대로 사용하세요.
+
+## ?real_intent=1 테스트용 단축주소 (플랫폼별 대표 10건)
+
+원본 URL 뒤에 `?real_intent=1`을 붙인 주소(앱 실행 유도 버튼에 실제 `intent://` 링크가 연결되는 모드)의 단축주소입니다. 기존 30건 단축주소와 별개이며, 목록은 [`short_links_real_intent.txt`](./short_links_real_intent.txt)에도 있습니다.
+
+| 번호 | 플랫폼 | 단축주소 | 테스트 정답 |
+|---|---|---|---|
+| 1 | jsolcompany | https://is.gd/uVtymG | `954` |
+| 2 | rewardmost | https://is.gd/CJHsdP | `110` |
+| 3 | rewardspace | https://is.gd/fOWaU8 | `783` |
+| 4 | crescendo | https://is.gd/v5Qq0E | `104` |
+| 7 | cashplanbv | https://is.gd/CFcW4a | `1898` |
+| 9 | luckio | https://is.gd/XYqNz2 | `소형히터` |
+| 11 | rewardlab | https://is.gd/I93ynH | `12662` |
+| 12 | toktokquiz | https://is.gd/cLK1QC | `91436398316` |
+| 22 | quizclick | https://is.gd/Q6sty8 | `1.3` |
+| 24 | keywordquiz | https://is.gd/VMnOev | `접이식등산스틱` |
+
+### 복붙용 단축주소 (real_intent 10건)
+
+```
+https://is.gd/uVtymG
+https://is.gd/CJHsdP
+https://is.gd/fOWaU8
+https://is.gd/v5Qq0E
+https://is.gd/CFcW4a
+https://is.gd/XYqNz2
+https://is.gd/I93ynH
+https://is.gd/cLK1QC
+https://is.gd/Q6sty8
+https://is.gd/VMnOev
+```

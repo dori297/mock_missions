@@ -71,3 +71,36 @@ https://is.gd/7t3erb
 https://is.gd/6NTutu
 https://is.gd/ZddqJb
 ```
+
+## ?real_intent=1 테스트용 단축주소 (플랫폼별 대표 10건)
+
+- 각 원본 URL 뒤에 `?real_intent=1`을 붙인 주소(앱 실행 유도 버튼에 실제 `intent://` 링크 연결)의 단축주소입니다.
+- 기존 30건 단축주소와 별개로 새로 발급한 값입니다 (기존 값은 그대로 유지).
+
+| 번호 | 플랫폼/유형 | 원본 URL (?real_intent=1) | is.gd 단축주소 | 테스트 정답 |
+|---|---|---|---|---|
+| 1 | jsolcompany · `nplace_quiz2` (명소 걸음 수) | https://dori297.github.io/mock_missions/jsolcompany/1/?real_intent=1 | https://is.gd/uVtymG | `954` |
+| 2 | rewardmost · `nplace_quiz_bus_stop` (정류장 거리) | https://dori297.github.io/mock_missions/rewardmost/2/?real_intent=1 | https://is.gd/CJHsdP | `110` |
+| 3 | rewardspace · `NEW_ALLDAY_LANDMARK` (세 번째 명소 도보) | https://dori297.github.io/mock_missions/rewardspace/3/?real_intent=1 | https://is.gd/fOWaU8 | `783` |
+| 4 | crescendo · `findRoad` (길찾기) | https://dori297.github.io/mock_missions/crescendo/4/?real_intent=1 | https://is.gd/v5Qq0E | `104` |
+| 7 | cashplanbv · `NAVER_PLACE_ATTRACTION_DISTANCE_QUIZ` (명소 걸음 수) | https://dori297.github.io/mock_missions/cashplanbv/7/?real_intent=1 | https://is.gd/CFcW4a | `1898` |
+| 9 | luckio · `find_n_shopping_tags` (쇼핑 태그) | https://dori297.github.io/mock_missions/luckio/9/?real_intent=1 | https://is.gd/XYqNz2 | `소형히터` |
+| 11 | rewardlab · `nshop_quiz` (상품번호 앞 5자리) | https://dori297.github.io/mock_missions/rewardlab/11/?real_intent=1 | https://is.gd/I93ynH | `12662` |
+| 12 | toktokquiz · `nshop_quiz` (상품번호 입력) | https://dori297.github.io/mock_missions/toktokquiz/12/?real_intent=1 | https://is.gd/cLK1QC | `91436398316` |
+| 22 | quizclick · `NAVER_PLACE_WALK_DISTANCE` (도보 거리) | https://dori297.github.io/mock_missions/quizclick/22/?real_intent=1 | https://is.gd/Q6sty8 | `1.3` |
+| 24 | keywordquiz · `nshop_quiz_hashtag` (쇼핑 관련태그) | https://dori297.github.io/mock_missions/keywordquiz/24/?real_intent=1 | https://is.gd/VMnOev | `접이식등산스틱` |
+
+### 복붙용 단축주소 (real_intent 10건)
+
+```
+https://is.gd/uVtymG
+https://is.gd/CJHsdP
+https://is.gd/fOWaU8
+https://is.gd/v5Qq0E
+https://is.gd/CFcW4a
+https://is.gd/XYqNz2
+https://is.gd/I93ynH
+https://is.gd/cLK1QC
+https://is.gd/Q6sty8
+https://is.gd/VMnOev
+```

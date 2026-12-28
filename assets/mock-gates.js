@@ -520,7 +520,7 @@
     }
 
     function showAlready(tagExtra, reason) {
-      var extra = tagExtra || (reason === "two_wrong" ? "오답 2회" : "");
+      var extra = tagExtra || (reason === "two_wrong" ? "오답 2회" : reason === "reentry" ? "재진입(로컬 완료 기록)" : "");
       if (platform === "jsolcompany") {
         mountState(jsolPage("already", "이미 참여한 미션이에요", "같은 미션은 한 번만 참여할 수 있어요. 적립 내역은 앱에서 확인해 주세요."));
       } else if (platform === "rewardmost") {

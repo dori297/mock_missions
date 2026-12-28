@@ -220,3 +220,73 @@ https://is.gd/Sdeha3
 https://is.gd/hAoK7p
 https://is.gd/xXSueb
 ```
+
+## 자동화 머신 설계 가이드 (JS/PY 코드 vs 3B 로컬 모델 역할 분담 & 현행 반영 현황)
+
+이 저장소의 모의 미션 30건과 `?state=closed` / `?state=closed_after_copy` / `?state=quota` / `?state=already` / `?state=wrong` / `?reset=1` 토글은 아래 자동화 머신(모바일 미션 자동화)의 **E2E 회귀 테스트 세트**로 쓸 수 있습니다.
+
+- 아래 "현행 코드 상태"는 이 워크스페이스의 `scripts/mission_extract.py`·`scripts/prefilter.py` 기준으로, **실제 실행 코드에 들어 있는 것**과 **`build_tips()` 지침 문구로만 있는 것**, **아직 머신 측 구현이 필요한 것**을 구분해 적었습니다.
+- 3B 로컬 모델에는 "의도 분류"만 맡기고, 인코딩·포맷·재시도 금지 같은 결정론적 규칙은 JS/PY 코드로 강제하는 전제입니다.
+
+### 역할 분담 요약
+
+| # | 항목 | 예시 문구 / 상황 | 담당 | 현행 코드 상태 |
+|---|---|---|---|---|
+| 1 | 제출 직후 일시 오류 (재시도 금지 → 새로고침 검증) | `"연결이 불안정해요. 다시 눌러 주세요."`, 제출 버튼이 `"제출 중..."`에 고정 | JS/PY 상태 머신 (`재제출 금지 → 1회 새로고침 → "이미 참여" 확인`) | `mission_extract.py` `build_tips()`에 `"제출 버튼이 '제출 중...'에 고정돼도 새로고침해 '이미 참여' 면 서버 기록 → 재제출 금지"` 문구 수록, `CLOSED_ASSET_MARKERS`에 `alreadyReward.png`·`already_done` 감지 로직 존재. **전용 브라우저 재시도 차단 상태 머신(문구 정규식 → 자동 새로고침 1회 → 이미 참여 판정)은 아직 실행 코드에 없고 모바일 자동화 머신 JS/PY 측에 구현 필요** |
+| 2 | 첫 로드 일시 실패 → 1회 새로고침 복구 | `"미션 정보를 불러오지 못했습니다"` | JS/PY — 단 `crescendo`는 참여 후 새로고침 시 참여 토큰 삭제 위험이 있어 **참여 전 초기 로드 1회 한정** | `mission_extract.py` `build_tips()`에 `crescendo` `"미션 탭 재진입·새로고침·닫기 금지(참여 토큰 삭제)"` 주의사항 수록. **초기 로드 재시도 래퍼/문구 감지 코드는 아직 없음(머신 측 구현)** |
+| 3 | 클립보드·광고 decoy 탭 함정 | 복사 시 `"코인"`·`"쇼핑몰"` 등 엉뚱한 키워드가 섞임, 광고·구글 검색 새 탭이 활성 탭을 빼앗음 | JS (`navigator.clipboard.writeText` 후킹으로 `window.__kw` 저장, 허용 도메인 외 decoy 탭 즉시 닫고 원 탭 복귀) | `mission_extract.py` `build_tips()`에 decoy/광고 탭 닫고 원래 탭 복귀 수칙·`toktokquiz` 클립보드 미갱신 주의(검색창 직접 입력) 수록, `mock_missions/assets/mock-gates.js`가 모의 decoy 새 탭(`decoy.html`)을 그대로 재현. **`window.__kw` 클립보드 후킹 스니펫은 이 저장소·`scripts`에 아직 없음(머신 JS 측 구현 필요)** |
+| 4 | 선행 단계 미완료 경고 / 입력란 활성화 게이트 | `"미션을 먼저 시작해주세요"`, `crescendo`의 `검색어 복사하기 → 모달의 '네이버' 버튼 클릭` 후 `data-testid=answer-area` 생성 | JS/PY (문구 정규식 감지 후 복사/시작 게이트 재클릭) | `mission_extract.py` `build_tips()`에 `crescendo` `"검색어 복사하기 → 모달의 '네이버' 버튼 클릭해야 정답 입력 영역(answer-area) 열림"` 수록(`905dee5` 반영). `mock_missions`에 플랫폼별 입력란 잠금/해제 게이트(복사 → 미션 하러 가기 → 앱 유도 모달) 재현. **`"미션을 먼저 시작해주세요"` 문구를 잡는 정규식·게이트 재클릭 상태 머신은 팁 텍스트만 있고 실행 코드는 머신 측 구현 필요** |
+| 5 | 스킵 판정 (마감·인원초과·캡처·블랙리스트·파라미터 누락·로그인) | `[자동화 참여 금지]`, 스크린샷/캡처형, `9brEAy`·`CdwNuN` 블랙리스트, `crescendo` 파라미터 누락, 마감/409/인원 초과 | JS/PY 키워드·사전 필터 (`expired`/`closed`/`quota`/`screenshot_mission`/`login_required`) | **실행 코드 반영 완료** — `prefilter.py`의 0-HTTP `BLACKLIST_SHORT_IDS`(`9brEAy`→`crescendo_missing_params`, `CdwNuN`→`mocation_invalid_loading_url`), 캡처형 `screenshot_mission(...)` 감지, `possible_false_expired` 안전 PASS; `mission_extract.py`의 closed/expired/409 판정(`CLOSED_HINTS`, `CLOSED_ASSET_MARKERS`, `"참여 인원 초과"`·`"일일 한도 초과"` 힌트). `[자동화 참여 금지]` 숨김 문구·로그인 필요 미션 스킵은 현재 `prefilter.py`/`mission_extract.py`에 전용 분기가 없고 워커 운영 규칙으로 처리 |
+| 6 | 정답 포맷 강제 보정 | `crescendo` `fbs`/`sv` URL의 `filterType=%EC%97%85%EC%B2%B4` 필수 포함(`6ad6a1d`, 누락 시 오답), `1km` 미만 m 정수 / 이상 km 소수 1자리, 좌표 vs `PLACE_POI`(`answer_preferred`) | PY/JS 결정론적 포매터 (3B 모델에 맡기지 않음) | **실행 코드 반영 완료** — `mission_extract.py` `walk`/`bike` `name+placeid` POI 계산(`answer_preferred`, `--no-poi-calc`로 끔)과 `filterType=%EC%97%85%EC%B2%B4&filter=transportation` URL 생성(490행·2978행), `build_tips()`에 `filterType` 누락 시 오답·km 소수 한 자리 규칙 수록 |
+| 7 | 3B 로컬 모델이 맡을 영역 | 신규·변형 팝업 문구, 자연어 질문, 규칙 밖 화면의 다음 행동 | 3B 로컬 모델 | 아래 항목만 맡기고, 결정론적 규칙은 JS/PY에 둠 |
+
+### 항목별 상세 설명
+
+#### 1) 제출 직후 일시 오류 (재시도 금지 → 새로고침 검증)
+
+- 제출 클릭 뒤 `"연결이 불안정해요. 다시 눌러 주세요."` 같은 일시 오류가 뜨거나 제출 버튼이 `"제출 중..."` 상태로 고정될 수 있습니다. 이때 **다시 제출하면 중복·이상 제출로 잡힐 수 있으므로 재제출 금지**.
+- 절차: 재제출하지 않음 → 페이지 **1회 새로고침** → `"이미 참여한 미션입니다"` / `already_done` / `alreadyReward.png` 등 "이미 참여" 신호가 보이면 **서버에 제출이 기록된 것**으로 보고 성공(또는 완료) 처리합니다.
+- 현행: `mission_extract.py` `build_tips()`에 관련 수칙 문구와 `CLOSED_ASSET_MARKERS`(`alreadyReward.png`, `already_done`)가 있으나, 이는 **tips 텍스트·마감 신호 감지까지**입니다. 브라우저에서 문구를 감지해 새로고침 1회를 자동 수행하고 "이미 참여"를 확인하는 **상태 머신은 모바일 자동화 머신의 JS/PY 코드로 구현**해야 합니다.
+- 모의 페이지 대응: `?state=quota`(제출 후 차단 응답)와 정상 성공 후 재진입 `?state=already` 화면으로 회귀 테스트할 수 있습니다.
+
+#### 2) 첫 로드 일시 실패 → 1회 새로고침 복구
+
+- `"미션 정보를 불러오지 못했습니다"` 같은 첫 로드 실패는 새로고침 1회로 복구되는 일시 오류입니다.
+- **예외: `crescendo`는 참여(participate) 이후 새로고침/재진입/닫기 시 참여 토큰이 삭제**되어 `"이미 참여하셨거나 남은 미션이 없습니다."`가 되므로, 새로고침 재시도는 **참여 전 초기 로드에만 1회 한정**합니다.
+- 현행: `mission_extract.py` `build_tips()`에 `crescendo`의 "미션 탭 재진입·새로고침·닫기 금지(참여 토큰 삭제)" 주의사항이 있습니다. 첫 로드 실패 문구 감지·재시도 래퍼는 **아직 실행 코드에 없고 머신 측 구현**입니다.
+- 모의 페이지 대응: `crescendo` 4·5·6·19에 `?state=already` / `?state=closed` / `?state=quota`가 있어 참여 거부·마감 화면을 재현합니다.
+
+#### 3) 클립보드·광고 decoy 탭 함정
+
+- `키워드 복사하기`/`검색어 복사하기`를 눌러도 클립보드에 미션 키워드가 아니라 `"코인"`, `"쇼핑몰"` 같은 엉뚱한 값이 들어오거나 갱신되지 않는 경우가 있습니다(특히 `toktokquiz`). 이때 클립보드에만 의존하지 말고 **랜딩에 표시된 키워드를 직접 읽거나 검색창에 직접 입력**합니다.
+- `미션 하러 가기`/`검색하러 가기`가 광고·구글 검색·`m.search.naver.com` 등 **decoy 새 탭**을 열어 활성 탭을 빼앗습니다. 허용 도메인(리워드 플랫폼/네이버 지도 검증용)이 아닌 decoy 탭은 즉시 닫고 원래 미션 탭으로 복귀합니다.
+- 권장 구현(머신 JS): `navigator.clipboard.writeText`를 후킹해 복사된 값을 `window.__kw`에 저장 → 오염된 클립보드와 무관하게 미션 키워드를 확보. 이 후킹 스니펫은 아직 이 저장소/`scripts`에 없습니다.
+- 현행: `mission_extract.py` `build_tips()`에 decoy 탭 닫기·원 탭 복귀·`toktokquiz` 클립보드 미갱신 주의 문구 수록. `mock_missions/assets/mock-gates.js`는 decoy 새 탭(`decoy.html?q=...`)을 실제처럼 열어 다시현합니다(허용 도메인 외 탭 닫기 테스트용).
+
+#### 4) 선행 단계 미완료 경고 / 입력란 활성화 게이트
+
+- 선행 단계를 건너뛰고 제출하면 `"미션을 먼저 시작해주세요"` 같은 경고가 뜨고 입력란이 열리지 않습니다. 문구를 정규식으로 감지해 **복사하기/시작 게이트를 다시 클릭**합니다.
+- `crescendo`는 `검색어 복사하기` → 모달의 **`네이버` 버튼 클릭**까지 해야 `data-testid=answer-area`(정답 입력 영역)가 생성됩니다.
+- 현행: `mission_extract.py` `build_tips()`에 `crescendo` `네이버` 버튼 → `answer-area` 수칙 수록(`905dee5`). 플랫폼별 잠금/해제 게이트(복사 전 입력란 disabled → `미션 하러 가기` + 앱 유도 모달 → 활성화)는 `mock_missions` 30건 페이지와 `assets/mock-gates.js`에 재현되어 있습니다. 문구 감지→게이트 재클릭 상태 머신은 **머신 측 구현**입니다.
+
+#### 5) 스킵 판정 (마감·인원초과·캡처·블랙리스트·파라미터 누락·로그인)
+
+- 계산 전에 **0-HTTP 사전 필터**로 걸러냅니다: 단축링크 블랙리스트(`9brEAy`, `CdwNuN`), `crescendo` 파라미터 누락 링크, `campaign_loading_v2.html`만 남은 무효 링크, 캡처/스크린샷 제출형(이미지 등록·캡처화면 업로드), `[자동화 참여 금지]` 숨김 문구가 있는 건, 로그인 필요 미션.
+- 랜딩·제출 응답에서 마감(`선착순 마감`, `미션 종료`, `참여 인원 초과`, 409, `overDailyCap.png`/`noRC.png`), 한도(`일일 한도 초과`, `적립 요청 종료`), 중복(`이미 참여`) 신호가 오면 재시도 없이 `expired`/`closed`/`quota`로 종료합니다.
+- 현행: **실행 코드 반영 완료** — `prefilter.py`의 `BLACKLIST_SHORT_IDS`(0-HTTP SKIP), `screenshot_mission(...)` 감지, `possible_false_expired` 안전 PASS(약한 마감 신호만 있으면 브라우저 1회 확인으로 넘김); `mission_extract.py`의 `CLOSED_HINTS`·`CLOSED_ASSET_MARKERS`·참여 인원 초과/일일 한도 힌트·409 처리. `[자동화 참여 금지]`·로그인 필요 스킵은 현재 이 두 파일에 전용 분기가 없고 워커 운영 규칙으로 처리됩니다.
+- 모의 페이지 대응: `?state=closed`, `?state=closed_after_copy`(특히 `rewardspace` — 복사 클릭 순간 `복사완료` 후 라벨 원복 + `"방금 마감된 미션입니다. 다른 미션에 참여해 주세요."` 배너, 입력란 잠금), `?state=quota`, `?state=already`가 각각의 스킵 판정 회귀 케이스입니다.
+
+#### 6) 정답 포맷 강제 보정
+
+- 제출 직전에 결정론적 코드로 값을 보정합니다(3B 모델에게 맡기지 않음):
+  - `crescendo` `fbs`/`sv` 계열 정답 URL은 `https://m.place.naver.com/place/{place_id}/location?filterType=%EC%97%85%EC%B2%B4&filter=transportation` 형식이어야 하며, `filterType=%EC%97%85%EC%B2%B4`가 빠지면 오답입니다(`6ad6a1d`).
+  - 거리/걸음 수: `1km` 미만은 m 정수, `1km` 이상은 km 소수 한 자리(`1213m → 1.2`), 걸음 수 문구면 steps.
+  - 채점값은 좌표 API reco보다 지도 웹 `PLACE_POI` 양끝 선택 '추천' 표시값(`answer_preferred`)이 우선.
+- 현행: **실행 코드 반영 완료** — `mission_extract.py`의 `answer_preferred`(POI `name+placeid` 계산)와 `filterType=...` URL 생성(490행·2978행), `build_tips()`의 `filterType` 누락 오답·km 소수 한 자리 규칙.
+
+#### 7) 3B 로컬 모델이 맡을 영역
+
+- 정규식/규칙에 없는 **신규·변형 팝업 문구의 의도 분류**: (정상 진행 / 마감 / 오답 / 캡처형 / 로그인 필요) → JSON 한 줄 출력.
+- **자연어 질문 파싱**: `"두 번째 명소"`, `"관련 태그 3번째"` → `type`, `order` 추출.
+- **예외 fallback**: 기존 규칙이 못 잡은 화면에서 다음 행동 1개 선택.
+- 원칙: `filterType` 인코딩, 소수점 규칙, "재제출 금지" 같은 **부정 지시·결정론적 포맷은 3B 프롬프트가 아니라 JS/PY 코드로 강제**하고, 이 저장소의 모의 페이지(30건 + `?state=` 토글)는 머신의 **E2E 회귀 테스트 세트**로 활용합니다.

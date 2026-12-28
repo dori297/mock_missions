@@ -261,3 +261,299 @@ input:disabled { background: #f3f4f6; color: #9ca3af; }
   #submit-btn:disabled { box-shadow: none; }
   .toast { bottom: 84px; }
 }
+
+/* =========================================================
+ * 상태 토글 화면 (성공/이미 참여/마감/인원 초과/오답) — 플랫폼별 스타일
+ * ========================================================= */
+#mock-state-root { position: relative; z-index: 120; }
+
+/* 공통 모의 상태 표시줄 */
+.mock-state-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 24px;
+  padding: 10px 12px;
+  border-top: 1px dashed #d1d5db;
+  font-size: 11px;
+  color: #6b7280;
+  background: rgba(255, 255, 255, .85);
+  border-radius: 8px;
+  text-align: left;
+}
+.mock-state-tag b { color: #111; }
+.mock-state-actions { display: flex; gap: 8px; align-items: center; }
+.mock-reset-btn {
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #374151;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.mock-list-link { color: #2563eb; text-decoration: none; font-size: 11px; }
+.mock-state-bar-inline { margin-top: 8px; border-top-color: rgba(159, 18, 57, .25); background: transparent; padding: 6px 0 0; }
+
+/* ---------- jsolcompany (mp-status 인라인 페이지) ---------- */
+.jsol-state, .mp.jsol-state { max-width: 480px; margin: 0 auto; }
+.mp { background: #fff; border-radius: 14px; padding: 28px 16px 20px; }
+.mp-center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.mp-status { display: flex; flex-direction: column; align-items: center; }
+.mp-status-icon { width: 72px; height: 72px; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.mp-status-icon circle { stroke: currentColor; fill: none; }
+.mp-status-icon.good { color: #10b981; }
+.mp-status-icon.good circle { fill: #e7f8f0; }
+.mp-status-icon.info { color: #3b82f6; }
+.mp-status-icon.info circle { fill: #eff6ff; }
+.mp-status-icon.warn { color: #f59e0b; }
+.mp-status-icon.warn circle { fill: #fffbeb; }
+.mp-status-icon.bad { color: #ef4444; }
+.mp-status-icon.bad circle { fill: #fef2f2; }
+.mp-status h1 { font-size: 22px; margin: 16px 0 8px; }
+.mp-status p { font-size: 14px; color: #4b5563; line-height: 1.55; margin: 0 0 6px; }
+.mp-status-back { font-size: 12.5px !important; color: #9ca3af !important; margin-top: 10px !important; }
+
+/* ---------- rewardmost (다크 전체 화면 + 모달) ---------- */
+.rm-page {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: linear-gradient(160deg, #17142b 0%, #251f4d 55%, #151327 100%);
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px 90px;
+  text-align: center;
+  overflow-y: auto;
+}
+.rm-anim {
+  width: 140px; height: 140px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ffe08a, #ffc93c 55%, #e09f1f);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 64px; margin-bottom: 22px;
+  box-shadow: 0 0 0 14px rgba(255, 201, 60, .12);
+  animation: rm-pop .35s ease-out;
+}
+@keyframes rm-pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.rm-title-row { display: flex; align-items: center; gap: 8px; }
+.rm-title { font-size: 26px; font-weight: 800; margin: 0; color: #fff; }
+.rm-trophy { color: #ffd166; }
+.rm-sub { font-size: 16px; color: rgba(255, 255, 255, .78); margin: 10px 0 30px; }
+.rm-btn {
+  min-height: 48px; width: 100%; max-width: 280px;
+  border: 0; border-radius: 16px;
+  background: linear-gradient(135deg, #6d5efc 0%, #a78bfa 100%);
+  color: #fff; font-size: 15px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  cursor: pointer;
+}
+.rm-page .mock-state-bar { background: rgba(255, 255, 255, .08); border-top-color: rgba(255, 255, 255, .2); color: rgba(255, 255, 255, .6); }
+.rm-page .mock-state-tag b { color: #fff; }
+.rm-page .mock-list-link { color: #c4b5fd; }
+.rm-page .mock-reset-btn { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .25); }
+
+/* ---------- rewardspace (카드 인라인) ---------- */
+.rs-page {
+  min-height: 100vh;
+  margin: -16px;
+  padding: 32px 20px;
+  background: #f6f8fb;
+  color: #172033;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+}
+.rs-card {
+  width: 100%; max-width: 520px;
+  background: #fff; border: 1px solid #e2e8f0; border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, .05);
+  padding: 32px 24px; text-align: center;
+}
+.rs-check {
+  width: 64px; height: 64px; border-radius: 50%; margin: 0 auto;
+  background: #d1fae5; color: #047857; font-size: 30px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+}
+.rs-kind-closed .rs-check, .rs-kind-quota .rs-check, .rs-kind-already .rs-check { background: #e2e8f0; color: #334155; }
+.rs-kind-closed .rs-kicker { color: #475569; }
+.rs-kicker { margin: 20px 0 0; font-size: 14px; font-weight: 900; color: #047857; }
+.rs-title { margin: 8px 0 0; font-size: 24px; font-weight: 900; color: #020617; line-height: 1.3; word-break: keep-all; }
+.rs-text { margin: 12px 0 0; font-size: 14px; font-weight: 600; line-height: 1.6; color: #475569; word-break: keep-all; }
+.rs-text-gap { margin-top: 26px; }
+.rs-btn {
+  margin-top: 20px; width: 100%; min-height: 48px;
+  border: 0; border-radius: 6px; background: #2563eb; color: #fff;
+  font-size: 14px; font-weight: 900; cursor: pointer;
+}
+.rs-btn:disabled { background: #cbd5e1; cursor: default; }
+.rs-small { margin: 12px 0 0; font-size: 12px; font-weight: 600; color: #94a3b8; }
+.rs-closed-banner {
+  background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239;
+  border-radius: 10px; padding: 12px; margin-bottom: 12px;
+  font-size: 13px; line-height: 1.5;
+}
+.rs-closed-banner strong { font-weight: 800; }
+
+/* ---------- 공통 상태 모달 ---------- */
+.st-modal { position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.st-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .5); }
+.st-box {
+  position: relative; z-index: 1; width: 100%; max-width: 320px;
+  background: #fff; border-radius: 12px; padding: 20px 18px 16px;
+  text-align: center; box-shadow: 0 12px 32px rgba(0, 0, 0, .22);
+}
+.st-x { position: absolute; top: 4px; right: 4px; width: 40px; height: 40px; border: 0; background: transparent; font-size: 22px; color: #6b7280; cursor: pointer; }
+.st-title { font-size: 17px; font-weight: 800; color: #111827; line-height: 1.35; word-break: keep-all; }
+.st-sub { font-size: 13.5px; color: #4b5563; margin-top: 8px; line-height: 1.5; word-break: keep-all; }
+.st-actions { margin-top: 16px; }
+.st-btn {
+  width: 100%; min-height: 44px; border: 0; border-radius: 8px;
+  background: #2563eb; color: #fff; font-size: 14.5px; font-weight: 700; cursor: pointer;
+}
+.st-tag { margin-top: 10px; font-size: 10.5px; color: #9ca3af; }
+
+/* jsolcompany alert 모달 */
+.st-jsolcompany-modal .st-box { max-width: 300px; border-radius: 14px; }
+.st-jsolcompany-modal .st-btn { background: #2563eb; }
+.st-jsolcompany-modal.st-kind-wrong .st-tag { color: #b45309; }
+
+/* rewardmost 다크 모달 */
+.st-rewardmost-modal .st-box { background: #1f1b38; border: 1px solid rgba(255, 209, 102, .35); color: #fff; }
+.st-rewardmost-modal .st-title { color: #fff; }
+.st-rewardmost-modal .st-sub { color: rgba(255, 255, 255, .78); }
+.st-rewardmost-modal .st-btn { background: linear-gradient(135deg, #6d5efc 0%, #a78bfa 100%); }
+.st-rewardmost-modal .st-tag { color: rgba(255, 255, 255, .45); }
+.st-rewardmost-modal.st-kind-wrong .st-btn { background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%); }
+
+/* crescendo 모달 */
+.st-crescendo-modal .st-box { max-width: 300px; border-radius: 8px; padding: 18px 16px; }
+.st-crescendo-modal .st-title { font-size: 19px; font-weight: 600; }
+.st-crescendo-modal .st-sub { font-size: 15px; font-weight: 600; color: #374151; }
+.st-crescendo-modal .st-btn { background: #4c4cee; border-radius: 5px; font-weight: 600; }
+.st-crescendo-modal.st-kind-quota .st-btn { background: #f75857; }
+.cr-blue { color: #4c4cee; }
+
+/* cashplanbv / luckio / toktokquiz / quizclick / keywordquiz 모달 */
+.st-cashplanbv-modal .st-box { max-width: 320px; border-radius: 16px; }
+.st-luckio-modal .st-box { border-radius: 16px; }
+.st-toktokquiz-modal .st-box { border-radius: 8px; }
+.st-quizclick-modal .st-title { font-size: 20px; }
+.st-quizclick-modal .st-btn { background: #111827; }
+.st-keywordquiz-modal .st-box { border-radius: 8px; }
+
+/* ---------- cashplanbv (전체 페이지 + 마감 모달) ---------- */
+.st-cashplanbv-page, .cbv-page-dimm { }
+.st-page {
+  position: fixed; inset: 0; z-index: 130;
+  background: #fff; color: #111;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 32px 20px 90px; text-align: center; overflow-y: auto;
+}
+.cbv-coin {
+  width: 150px; height: 150px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fef3c7, #fbbf24 60%, #d97706);
+  color: #7c2d12; font-size: 62px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 26px;
+}
+.st-kind-already .cbv-coin, .st-kind-quota .cbv-coin { background: #e5e7eb; color: #6b7280; }
+.cbv-title { font-size: 30px; font-weight: 800; color: #1d4ed8; margin: 0; }
+.cbv-text { font-size: 18px; font-weight: 500; color: #111827; margin: 12px 0 0; line-height: 1.5; }
+.cbv-page-dim { position: fixed; inset: 0; z-index: 125; background: rgba(255, 255, 255, .01); padding: 0; }
+.cbv-page-dim .mock-state-bar { position: fixed; left: 12px; right: 12px; bottom: 12px; margin: 0; }
+.cbv-modal-box { max-width: 340px; text-align: left; }
+.cbv-modal-title { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+.cbv-modal-text { margin: 0 0 12px; font-size: 13px; color: #4b5563; }
+.cbv-alt-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.cbv-alt-card {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid #e5e7eb; border-radius: 10px; padding: 10px;
+  font-size: 13px; font-weight: 600; color: #374151;
+}
+.cbv-alt-badge { background: #fee2e2; color: #b91c1c; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 999px; }
+.cbv-modal-actions { display: flex; gap: 8px; }
+.cbv-btn {
+  flex: 1; min-height: 42px; border-radius: 8px; border: 1px solid #d1d5db;
+  background: #fff; color: #111; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.cbv-btn.primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+
+/* ---------- luckio ---------- */
+.st-luckio-page { background: #fff; }
+.lk-check {
+  width: 200px; height: 200px; border-radius: 50%;
+  background: #eaf8ee; color: #16a34a; font-size: 96px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center; margin-bottom: 22px;
+}
+.st-kind-already .lk-check, .st-kind-closed .lk-check { background: #f1f5f9; color: #64748b; }
+.lk-title { font-size: 30px; font-weight: 700; color: #111; }
+.lk-sub { margin-top: 10px; font-size: 15px; color: #6b7280; }
+
+/* ---------- toktokquiz (Fluent 풍) ---------- */
+.st-toktokquiz-page { background: #fff; }
+.ttq-box { max-width: 420px; }
+.ttq-icon {
+  width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 18px;
+  background: #eef4ff; color: #2563eb; font-size: 42px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.st-kind-closed .ttq-icon, .st-kind-already .ttq-icon { background: #f3f4f6; color: #6b7280; }
+.ttq-title { font-size: 30px; font-weight: 800; color: #111; margin: 0; }
+.ttq-text { font-size: 17px; color: #4b5563; margin: 12px 0 0; line-height: 1.5; white-space: pre-line; }
+
+/* ---------- quizclick / keywordquiz (심플 전체 페이지) ---------- */
+.st-quizclick-page, .st-keywordquiz-page { background: #fff; }
+.sp-box { max-width: 420px; }
+.sp-title { font-size: 26px; font-weight: 800; color: #111; margin: 0; line-height: 1.35; word-break: keep-all; }
+.sp-text { font-size: 15px; color: #555; margin: 10px 0 0; line-height: 1.5; }
+.kq-home-btn, .kq-newmission-btn {
+  margin-top: 18px; min-height: 44px; padding: 10px 18px;
+  border: 0; border-radius: 8px; background: #2563eb; color: #fff;
+  font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.kq-newmission-btn { margin-top: 0; margin-left: 6px; min-height: 30px; padding: 4px 10px; font-size: 12px; }
+
+/* ---------- crescendo 페이지형 (403 / 완료 인라인) ---------- */
+.st-crescendo-page { background: #fff; }
+.cr-done-box { max-width: 420px; padding: 8px; }
+.cr-403 { font-size: 16px; font-weight: 600; color: #374151; margin: 0; }
+.cr-403-sub { font-size: 13px; color: #9ca3af; margin: 8px 0 0; }
+.cr-done-inline { font-size: 18px; font-weight: 700; color: #111827; }
+
+/* ---------- rewardlab ---------- */
+.rl-modal { position: fixed; inset: 0; z-index: 150; display: flex; align-items: center; justify-content: center; padding: 16px 20px; }
+.rl-box {
+  position: relative; z-index: 1; width: 100%; max-width: 300px;
+  background: linear-gradient(rgb(243, 248, 255), rgb(255, 255, 255));
+  border-radius: 24px; padding: 92px 20px 20px; text-align: center;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .2);
+}
+.rl-art {
+  position: absolute; left: 50%; top: -44px; transform: translateX(-50%);
+  width: 120px; height: 120px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #dbeafe, #60a5fa 65%, #2563eb);
+  color: #fff; font-size: 54px; font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: -16px 18px 20px rgba(170, 174, 185, .55);
+}
+.st-kind-wrong .rl-art, .st-kind-quota .rl-art, .st-kind-closed .rl-art, .st-kind-already .rl-art {
+  background: radial-gradient(circle at 35% 30%, #e5e7eb, #9ca3af 65%, #6b7280);
+}
+.rl-x { position: absolute; right: 12px; top: 12px; border: 0; background: none; font-size: 24px; color: #8b95a1; cursor: pointer; }
+.rl-title { font-size: 22px; font-weight: 700; color: #1d1b20; margin: 0; }
+.rl-sub { font-size: 15px; font-weight: 500; color: #3a71ed; margin: 6px 0 0; }
+.st-kind-wrong .rl-sub, .st-kind-quota .rl-sub, .st-kind-closed .rl-sub, .st-kind-already .rl-sub { color: #6b7280; }
+.rl-btn {
+  margin-top: 20px; width: 100%; height: 52px; border: 0; border-radius: 12px;
+  background: #3182f6; color: #fff; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.rl-tag { margin-top: 8px; font-size: 10.5px; color: #9ca3af; }
+.rl-done-page { font-size: 17px; font-weight: 700; color: #111827; }
+
+@media (max-width: 600px) {
+  .st-page { padding-bottom: 96px; }
+}

@@ -1,0 +1,13 @@
+# 대표 10건 ?state=closed 마감 단축주소 (2초 간격 순차 발급, 301 검증)
+https://is.gd/4FPKtG
+https://is.gd/X5VV1H
+https://is.gd/y6P52q
+https://is.gd/iFBxa3
+https://is.gd/DI7TWV
+https://is.gd/Dzn7Le
+https://is.gd/ZUqb8b
+https://is.gd/Eq43NI
+https://is.gd/Sdeha3
+https://is.gd/hAoK7p
+# rewardspace/3 ?state=closed_after_copy (복사 버튼 클릭 후 마감) 전용 1건
+https://is.gd/xXSueb

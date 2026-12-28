@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 톡톡퀴즈 상품번호 입력</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=2">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
 </head>
 <body>
 <div id="guide-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -18,7 +18,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="toktokquiz" data-template="nshop_quiz" data-mission-id="12">
-  <p class="option-note">테스트 옵션: 주소 뒤에 <code>?real_intent=1</code>을 붙이면 앱 실행 유도 버튼이 실제 <code>intent://</code> 링크로 동작합니다. (기본값은 모의 동작)</p>
+  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">toktokquiz · nshop_quiz</div>
   <h1>[테스트] 상품번호를 입력해 주세요!</h1>
   <div class="box">
@@ -51,6 +51,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "12", "platform": "toktokquiz", "template": "nshop_quiz", "mission_type": "nshop_quiz", "title": "[테스트] 톡톡퀴즈 상품번호 입력", "masked_place": "루코아 휴대용 칫솔 살균기 UV 송풍 바람 건조 벽걸이 거치대 1인 가정용", "full_place": "루코아 휴대용 칫솔 살균기 UV 송풍 바람 건조 벽걸이 거치대 1인 가정용", "category": "", "keyword": "UV칫솔", "question": "상품번호를 입력해 주세요!", "hint": "키워드 검색하고 미션 상품 클릭 → 구매 추가정보 클릭 → 상품번호를 복사하여 제출", "route_text": "검색 키워드 UV칫솔 · 현재 순위 5 페이지 11위 · 39,800원 · 리뷰 31", "answer": "91436398316", "accept": ["91436398316"]}</script>
-<script src="../../assets/mock-gates.js?v=2" defer></script>
+<script src="../../assets/mock-gates.js?v=3" defer></script>
 </body>
 </html>

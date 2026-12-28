@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 네이버 플레이스 명소 거리</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=2">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
 </head>
 <body>
 <div id="guide-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -18,7 +18,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="cashplanbv" data-template="NAVER_PLACE_ATTRACTION_DISTANCE_QUIZ" data-mission-id="7">
-  <p class="option-note">테스트 옵션: 주소 뒤에 <code>?real_intent=1</code>을 붙이면 앱 실행 유도 버튼이 실제 <code>intent://</code> 링크로 동작합니다. (기본값은 모의 동작)</p>
+  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">cashplanbv · NAVER_PLACE_ATTRACTION_DISTANCE_QUIZ</div>
   <h1>[테스트] 네이버 플레이스 명소 거리</h1>
   <div class="box">
@@ -58,6 +58,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "7", "platform": "cashplanbv", "template": "NAVER_PLACE_ATTRACTION_DISTANCE_QUIZ", "mission_type": "attraction_distance", "title": "[테스트] 네이버 플레이스 명소 거리", "masked_place": "서울베리굿치과의원", "full_place": "서울베리굿치과의원", "category": "치과", "keyword": "대구 범어동 치과", "question": "서울베리굿치과의원에서 청수사까지 걸음 수 (거리(m)가 아닌 걸음 수를 숫자만 입력해 주세요)", "hint": "키워드 검색 → 서울베리굿치과의원 클릭 → 주변>명소 탭에서 청수사(힌트 명소) 확인 → 홈으로 돌아가 출발 클릭 → 도착지에 청수사 입력 후 길찾기 → 하단 걸음 수를 숫자만 입력해 제출합니다.", "route_text": "서울베리굿치과의원(대구 수성구 범어동 177-7) → 청수사", "answer": "1898", "accept": ["1898"]}</script>
-<script src="../../assets/mock-gates.js?v=2" defer></script>
+<script src="../../assets/mock-gates.js?v=3" defer></script>
 </body>
 </html>

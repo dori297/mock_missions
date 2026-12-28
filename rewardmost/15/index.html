@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 쇼핑 해시태그 입력하기</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=2">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
 </head>
 <body>
 <div id="guide-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -18,7 +18,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="rewardmost" data-template="nshop_quiz_hashtag" data-mission-id="15">
-  <p class="option-note">테스트 옵션: 주소 뒤에 <code>?real_intent=1</code>을 붙이면 앱 실행 유도 버튼이 실제 <code>intent://</code> 링크로 동작합니다. (기본값은 모의 동작)</p>
+  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">rewardmost · nshop_quiz_hashtag</div>
   <h1>[테스트] 쇼핑 해시태그 입력하기</h1>
   <div class="box">
@@ -52,6 +52,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "15", "platform": "rewardmost", "template": "nshop_quiz_hashtag", "mission_type": "nshop_hashtag", "title": "[테스트] 쇼핑 해시태그 입력하기", "masked_place": "어○이 아○ ○아 따○한 장○ ○마○폰 터○ ○기○ ○갑", "full_place": "어린이 아동 유아 따뜻한 장갑 스마트폰 터치 털기모 장갑 단체주문가능", "category": "출산/육아>유아동잡화>장갑", "keyword": "아동장갑", "question": "2번째 해시태그를 입력해주세요", "hint": "상품 상세정보에서 관련태그를 찾아보세요", "route_text": "스마트스토어 상품 3908695080 (2,800원) · 셀러 문앤준 · 관련태그 2번째", "answer": "어린이터치장갑", "accept": ["어린이터치장갑", "#어린이터치장갑"]}</script>
-<script src="../../assets/mock-gates.js?v=2" defer></script>
+<script src="../../assets/mock-gates.js?v=3" defer></script>
 </body>
 </html>

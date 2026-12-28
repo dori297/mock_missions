@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 명소 거리찾기 미션</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=2">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
 </head>
 <body>
 
@@ -19,7 +19,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="rewardspace" data-template="NEW_ALLDAY_LANDMARK" data-mission-id="10">
-  <p class="option-note">테스트 옵션: 주소 뒤에 <code>?real_intent=1</code>을 붙이면 앱 실행 유도 버튼이 실제 <code>intent://</code> 링크로 동작합니다. (기본값은 모의 동작)</p>
+  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">rewardspace · NEW_ALLDAY_LANDMARK</div>
   <h1>[테스트] 명소 거리찾기 미션</h1>
   <div class="box">
@@ -47,6 +47,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "10", "platform": "rewardspace", "template": "NEW_ALLDAY_LANDMARK", "mission_type": "landmark", "title": "[테스트] 명소 거리찾기 미션", "masked_place": "하이원렌탈샵눈사람스키", "category": "스키렌탈샵", "keyword": "하이원렌탈샵", "question": "하이원렌탈샵눈사람스키 → 고한생활체육공원(두 번째 명소) (가장 빠른 도보 이동거리 입력)", "hint": "가장 빠른 도보 이동거리(m) 숫자만 입력", "route_text": "하이원렌탈샵눈사람스키 → 고한생활체육공원", "answer": "53655"}</script>
-<script src="../../assets/mock-gates.js?v=2" defer></script>
+<script src="../../assets/mock-gates.js?v=3" defer></script>
 </body>
 </html>

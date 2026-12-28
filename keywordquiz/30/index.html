@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 키워드퀴즈 주변 주차장 미션</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=2">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
 </head>
 <body>
 <div id="guide-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -18,7 +18,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="keywordquiz" data-template="NAVER_PLACE_NEARBY_PARKING" data-mission-id="30">
-  <p class="option-note">테스트 옵션: 주소 뒤에 <code>?real_intent=1</code>을 붙이면 앱 실행 유도 버튼이 실제 <code>intent://</code> 링크로 동작합니다. (기본값은 모의 동작)</p>
+  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">keywordquiz · NAVER_PLACE_NEARBY_PARKING</div>
   <h1>[테스트] 키워드퀴즈 주변 주차장 미션</h1>
   <div class="box">
@@ -53,6 +53,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "30", "platform": "keywordquiz", "template": "NAVER_PLACE_NEARBY_PARKING", "mission_type": "parking", "title": "[테스트] 키워드퀴즈 주변 주차장 미션", "masked_place": "앤○스포", "full_place": "앤디스포", "place_id": "2040799154", "category": "베트남음식", "keyword": "충정로역맛집", "question": "미션 장소 주변 주차장 1번째 주차장 이름을 입력해 주세요", "hint": "키워드 복사 → 네이버에서 미션 장소 클릭 → [지도] → [주변] → 주차장 탭에서 1번째 주차장 이름을 확인해 입력", "route_text": "앤○스포(서울 중구) · 주변 주차장 1번째", "answer": "한국경제신문주차장", "accept": ["한국경제신문주차장", "한국경제신문 주차장"], "source_log": "tr_pk_1797897014379_6417"}</script>
-<script src="../../assets/mock-gates.js?v=2" defer></script>
+<script src="../../assets/mock-gates.js?v=3" defer></script>
 </body>
 </html>

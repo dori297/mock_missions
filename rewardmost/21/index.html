@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 플레이스 주변 명소 이름 미션</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=2">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
 </head>
 <body>
 <div id="guide-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -18,7 +18,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="rewardmost" data-template="nplace_quiz_attractions" data-mission-id="21">
-  <p class="option-note">테스트 옵션: 주소 뒤에 <code>?real_intent=1</code>을 붙이면 앱 실행 유도 버튼이 실제 <code>intent://</code> 링크로 동작합니다. (기본값은 모의 동작)</p>
+  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">rewardmost · nplace_quiz_attractions</div>
   <h1>[테스트] 플레이스 주변 명소 이름 미션</h1>
   <div class="box">
@@ -53,6 +53,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "21", "platform": "rewardmost", "template": "nplace_quiz_attractions", "mission_type": "attraction_name", "title": "[테스트] 플레이스 주변 명소 이름 미션", "masked_place": "바○헤어 강일점", "full_place": "바른헤어 강일점", "category": "미용실", "keyword": "강동 미용실", "question": "주변 명소 1번째 명소의 이름을 입력해주세요", "hint": "지도 탭에서 주변>명소를 눌러 첫 번째 명소 이름을 확인해 입력합니다.", "route_text": "바○헤어 강일점(서울 강동구) · 주변 명소 1번째", "answer": "강일근린공원", "accept": ["강일근린공원", "강일 근린공원"]}</script>
-<script src="../../assets/mock-gates.js?v=2" defer></script>
+<script src="../../assets/mock-gates.js?v=3" defer></script>
 </body>
 </html>

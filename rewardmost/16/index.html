@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 플레이스 도보 걸음 수 미션</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=2">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
 </head>
 <body>
 <div id="guide-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -18,7 +18,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="rewardmost" data-template="nplace_quiz" data-mission-id="16">
-  <p class="option-note">테스트 옵션: 주소 뒤에 <code>?real_intent=1</code>을 붙이면 앱 실행 유도 버튼이 실제 <code>intent://</code> 링크로 동작합니다. (기본값은 모의 동작)</p>
+  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">rewardmost · nplace_quiz</div>
   <h1>[테스트] 플레이스 도보 걸음 수 미션</h1>
   <div class="box">
@@ -53,6 +53,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "16", "platform": "rewardmost", "template": "nplace_quiz", "mission_type": "walk_route", "title": "[테스트] 플레이스 도보 걸음 수 미션", "masked_place": "한○숯불갈비 의정부점", "full_place": "한울숯불갈비 의정부점", "category": "육류,고기요리", "keyword": "의정부 회룡역 숯불갈비", "question": "회룡문화공원에서 출발 시 가장 빠른 도보 이동 걸음 수를 숫자만 입력해주세요", "hint": "미션 장소를 클릭한 뒤 [지도] 탭 → 출발지 '회룡문화공원' → 도착지 '한울숯불갈비 의정부점' → 도보 추천경로의 걸음 수를 숫자만 입력합니다.", "route_text": "회룡문화공원 → 한○숯불갈비 의정부점", "answer": "1274", "accept": ["1274", "1,274"]}</script>
-<script src="../../assets/mock-gates.js?v=2" defer></script>
+<script src="../../assets/mock-gates.js?v=3" defer></script>
 </body>
 </html>

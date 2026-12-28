@@ -104,3 +104,138 @@ https://is.gd/cLK1QC
 https://is.gd/Q6sty8
 https://is.gd/VMnOev
 ```
+
+## 상태 토글 파라미터 (`?state=`) — 30건 공통
+
+각 미션 주소 뒤에 아래 파라미터를 붙여 제출 후/마감/오류 상태를 재현합니다. `?real_intent=1` 과 함께 쓸 수 있습니다(예: `?real_intent=1&state=closed`).
+
+| 파라미터 | 동작 |
+|---|---|
+| (없음) | 정상 미션. 정답 제출 성공 시 `localStorage`에 `mock_done_{platform}_{id}` 기록 → 같은 주소 재진입/새로고침 시 "이미 참여" 화면 |
+| `?state=closed` | 진입 즉시 선착순 마감 / 종료된 미션 화면 |
+| `?state=closed_after_copy` | 진입 시 정상 미션 → `키워드 복사하기` 클릭 순간 잠깐 `복사완료` → 버튼 라벨 `키워드 복사하기`로 원복 + "방금 마감된 미션입니다. 다른 미션에 참여해 주세요." 배너(입력란 잠금 유지). `rewardspace` 전 건(3·10) 해당 |
+| `?state=quota` | 미션 진행 후 제출 시 "참여 인원 초과" / 일일 한도 응답 (정오답 판정 없음) |
+| `?state=already` | 진입 즉시 "이미 참여한 미션입니다" / 409 상태 화면 |
+| `?state=wrong` | 어떤 값을 넣어도 오답 피드백 (재입력 가능) |
+| `?reset=1` | 완료 기록(`mock_done_*`) 삭제 후 정상 상태로 시작 (화면의 `상태 초기화` 버튼과 동일) |
+
+## 미션별 정상(성공) 주소 / 마감(`?state=closed`) 주소 (30건)
+
+| 번호 | 플랫폼/유형 | 정상(성공) 주소 | 마감 주소 (`?state=closed`) |
+|---|---|---|---|
+| 1 | jsolcompany · `nplace_quiz2` | https://is.gd/4UDPKm<br>https://dori297.github.io/mock_missions/jsolcompany/1/ | https://is.gd/4FPKtG<br>https://dori297.github.io/mock_missions/jsolcompany/1/?state=closed |
+| 2 | rewardmost · `nplace_quiz_bus_stop` | https://is.gd/P7QJjb<br>https://dori297.github.io/mock_missions/rewardmost/2/ | https://is.gd/X5VV1H<br>https://dori297.github.io/mock_missions/rewardmost/2/?state=closed |
+| 3 | rewardspace · `NEW_ALLDAY_LANDMARK` | https://is.gd/v57o35<br>https://dori297.github.io/mock_missions/rewardspace/3/ | https://is.gd/y6P52q<br>https://dori297.github.io/mock_missions/rewardspace/3/?state=closed |
+| 4 | crescendo · `findRoad` | https://is.gd/WXzBlj<br>https://dori297.github.io/mock_missions/crescendo/4/ | https://is.gd/iFBxa3<br>https://dori297.github.io/mock_missions/crescendo/4/?state=closed |
+| 5 | crescendo · `findBusStop` | https://is.gd/fHhCUm<br>https://dori297.github.io/mock_missions/crescendo/5/ | https://dori297.github.io/mock_missions/crescendo/5/?state=closed |
+| 6 | crescendo · `sv4` | https://is.gd/409mQR<br>https://dori297.github.io/mock_missions/crescendo/6/ | https://dori297.github.io/mock_missions/crescendo/6/?state=closed |
+| 7 | cashplanbv · `NAVER_PLACE_ATTRACTION_DISTANCE_QUIZ` | https://is.gd/C1vAUJ<br>https://dori297.github.io/mock_missions/cashplanbv/7/ | https://is.gd/DI7TWV<br>https://dori297.github.io/mock_missions/cashplanbv/7/?state=closed |
+| 8 | cashplanbv · `NAVER_PLACE_MENU_PRICE_QUIZ` | https://is.gd/swK8mz<br>https://dori297.github.io/mock_missions/cashplanbv/8/ | https://dori297.github.io/mock_missions/cashplanbv/8/?state=closed |
+| 9 | luckio · `find_n_shopping_tags` | https://is.gd/fT22m7<br>https://dori297.github.io/mock_missions/luckio/9/ | https://is.gd/Dzn7Le<br>https://dori297.github.io/mock_missions/luckio/9/?state=closed |
+| 10 | rewardspace · `NEW_ALLDAY_LANDMARK` | https://is.gd/a5dB8H<br>https://dori297.github.io/mock_missions/rewardspace/10/ | https://dori297.github.io/mock_missions/rewardspace/10/?state=closed |
+| 11 | rewardlab · `nshop_quiz` | https://is.gd/z79yic<br>https://dori297.github.io/mock_missions/rewardlab/11/ | https://is.gd/ZUqb8b<br>https://dori297.github.io/mock_missions/rewardlab/11/?state=closed |
+| 12 | toktokquiz · `nshop_quiz` | https://is.gd/0pt3M5<br>https://dori297.github.io/mock_missions/toktokquiz/12/ | https://is.gd/Eq43NI<br>https://dori297.github.io/mock_missions/toktokquiz/12/?state=closed |
+| 13 | jsolcompany · `nplace_quiz2` | https://is.gd/o19Ovm<br>https://dori297.github.io/mock_missions/jsolcompany/13/ | https://dori297.github.io/mock_missions/jsolcompany/13/?state=closed |
+| 14 | jsolcompany · `nplace_quiz2` | https://is.gd/bTTqsC<br>https://dori297.github.io/mock_missions/jsolcompany/14/ | https://dori297.github.io/mock_missions/jsolcompany/14/?state=closed |
+| 15 | rewardmost · `nshop_quiz_hashtag` | https://is.gd/ZvpdJO<br>https://dori297.github.io/mock_missions/rewardmost/15/ | https://dori297.github.io/mock_missions/rewardmost/15/?state=closed |
+| 16 | rewardmost · `nplace_quiz` | https://is.gd/1JEaEh<br>https://dori297.github.io/mock_missions/rewardmost/16/ | https://dori297.github.io/mock_missions/rewardmost/16/?state=closed |
+| 17 | rewardlab · `nshop_quiz_hashtag` | https://is.gd/6vpg8g<br>https://dori297.github.io/mock_missions/rewardlab/17/ | https://dori297.github.io/mock_missions/rewardlab/17/?state=closed |
+| 18 | rewardmost · `nplace_quiz_bike_route_test` | https://is.gd/fG3hsZ<br>https://dori297.github.io/mock_missions/rewardmost/18/ | https://dori297.github.io/mock_missions/rewardmost/18/?state=closed |
+| 19 | crescendo · `fr5` | https://is.gd/OuNSfL<br>https://dori297.github.io/mock_missions/crescendo/19/ | https://dori297.github.io/mock_missions/crescendo/19/?state=closed |
+| 20 | rewardlab · `nplace_quiz_attractions` | https://is.gd/Cl2HPi<br>https://dori297.github.io/mock_missions/rewardlab/20/ | https://dori297.github.io/mock_missions/rewardlab/20/?state=closed |
+| 21 | rewardmost · `nplace_quiz_attractions` | https://is.gd/N25Ktl<br>https://dori297.github.io/mock_missions/rewardmost/21/ | https://dori297.github.io/mock_missions/rewardmost/21/?state=closed |
+| 22 | quizclick · `NAVER_PLACE_WALK_DISTANCE` | https://is.gd/xieWdx<br>https://dori297.github.io/mock_missions/quizclick/22/ | https://is.gd/Sdeha3<br>https://dori297.github.io/mock_missions/quizclick/22/?state=closed |
+| 23 | rewardmost · `nplace_keep_share` | https://is.gd/unwflM<br>https://dori297.github.io/mock_missions/rewardmost/23/ | https://dori297.github.io/mock_missions/rewardmost/23/?state=closed |
+| 24 | keywordquiz · `nshop_quiz_hashtag` | https://is.gd/xLqHmh<br>https://dori297.github.io/mock_missions/keywordquiz/24/ | https://is.gd/hAoK7p<br>https://dori297.github.io/mock_missions/keywordquiz/24/?state=closed |
+| 25 | jsolcompany · `nplace_quiz2` | https://is.gd/gUTnRE<br>https://dori297.github.io/mock_missions/jsolcompany/25/ | https://dori297.github.io/mock_missions/jsolcompany/25/?state=closed |
+| 26 | toktokquiz · `nshop_quiz_hashtag` | https://is.gd/riWyaG<br>https://dori297.github.io/mock_missions/toktokquiz/26/ | https://dori297.github.io/mock_missions/toktokquiz/26/?state=closed |
+| 27 | rewardmost · `nplace_quiz_postcode` | https://is.gd/MvhWUg<br>https://dori297.github.io/mock_missions/rewardmost/27/ | https://dori297.github.io/mock_missions/rewardmost/27/?state=closed |
+| 28 | quizclick · `nshop_quiz` | https://is.gd/7t3erb<br>https://dori297.github.io/mock_missions/quizclick/28/ | https://dori297.github.io/mock_missions/quizclick/28/?state=closed |
+| 29 | rewardlab · `nplace_quiz_walk_route` | https://is.gd/6NTutu<br>https://dori297.github.io/mock_missions/rewardlab/29/ | https://dori297.github.io/mock_missions/rewardlab/29/?state=closed |
+| 30 | keywordquiz · `NAVER_PLACE_NEARBY_PARKING` | https://is.gd/ZddqJb<br>https://dori297.github.io/mock_missions/keywordquiz/30/ | https://dori297.github.io/mock_missions/keywordquiz/30/?state=closed |
+
+### rewardspace `closed_after_copy` 전용 주소 (복사 버튼 클릭 후 마감)
+
+| 번호 | 플랫폼 | 정상(성공) 주소 | `?state=closed_after_copy` 주소 |
+|---|---|---|---|
+| 3 | rewardspace | https://is.gd/v57o35<br>https://dori297.github.io/mock_missions/rewardspace/3/ | https://is.gd/xXSueb<br>https://dori297.github.io/mock_missions/rewardspace/3/?state=closed_after_copy |
+| 10 | rewardspace | https://is.gd/a5dB8H<br>https://dori297.github.io/mock_missions/rewardspace/10/ | https://dori297.github.io/mock_missions/rewardspace/10/?state=closed_after_copy |
+
+## `?state=closed` 대표 10건 + rewardspace `closed_after_copy` 1건 is.gd 단축주소
+
+2초 간격 순차 발급, `curl -sI` 301 검증 완료. 목록은 [`short_links_closed.txt`](./short_links_closed.txt)에도 있습니다. 기존 30건·`?real_intent=1` 10건 단축주소는 그대로 유지됩니다.
+
+| 번호 | 플랫폼 | 원본 URL | is.gd 단축주소 |
+|---|---|---|---|
+| 1 | jsolcompany | https://dori297.github.io/mock_missions/jsolcompany/1/?state=closed | https://is.gd/4FPKtG |
+| 2 | rewardmost | https://dori297.github.io/mock_missions/rewardmost/2/?state=closed | https://is.gd/X5VV1H |
+| 3 | rewardspace | https://dori297.github.io/mock_missions/rewardspace/3/?state=closed | https://is.gd/y6P52q |
+| 4 | crescendo | https://dori297.github.io/mock_missions/crescendo/4/?state=closed | https://is.gd/iFBxa3 |
+| 7 | cashplanbv | https://dori297.github.io/mock_missions/cashplanbv/7/?state=closed | https://is.gd/DI7TWV |
+| 9 | luckio | https://dori297.github.io/mock_missions/luckio/9/?state=closed | https://is.gd/Dzn7Le |
+| 11 | rewardlab | https://dori297.github.io/mock_missions/rewardlab/11/?state=closed | https://is.gd/ZUqb8b |
+| 12 | toktokquiz | https://dori297.github.io/mock_missions/toktokquiz/12/?state=closed | https://is.gd/Eq43NI |
+| 22 | quizclick | https://dori297.github.io/mock_missions/quizclick/22/?state=closed | https://is.gd/Sdeha3 |
+| 24 | keywordquiz | https://dori297.github.io/mock_missions/keywordquiz/24/?state=closed | https://is.gd/hAoK7p |
+| 3 (closed_after_copy) | rewardspace | https://dori297.github.io/mock_missions/rewardspace/3/?state=closed_after_copy | https://is.gd/xXSueb |
+
+### 복붙용 마감 단축주소 (10건 + closed_after_copy 1건)
+
+```
+
+https://is.gd/4FPKtG
+https://is.gd/X5VV1H
+https://is.gd/y6P52q
+https://is.gd/iFBxa3
+https://is.gd/DI7TWV
+https://is.gd/Dzn7Le
+https://is.gd/ZUqb8b
+https://is.gd/Eq43NI
+https://is.gd/Sdeha3
+https://is.gd/hAoK7p
+https://is.gd/xXSueb
+
+```
+
+## 전체 상태 URL (30건 × closed / quota / already)
+
+- 아래 표의 `quota`·`already`·`closed_after_copy`(rewardspace 전 건)는 원본 URL 전체입니다. 같은 목록은 [`closed_links.txt`](./closed_links.txt)에도 있습니다.
+- `is.gd` 단축주소는 위 대표 10건(+`closed_after_copy` 1건)만 발급했습니다. 나머지 30건 전체 발급이 필요하면 별도로 요청하세요.
+
+| 번호 | 플랫폼 | `?state=closed` | `?state=quota` | `?state=already` |
+|---|---|---|---|---|
+| 1 | jsolcompany | https://dori297.github.io/mock_missions/jsolcompany/1/?state=closed | https://dori297.github.io/mock_missions/jsolcompany/1/?state=quota | https://dori297.github.io/mock_missions/jsolcompany/1/?state=already |
+| 2 | rewardmost | https://dori297.github.io/mock_missions/rewardmost/2/?state=closed | https://dori297.github.io/mock_missions/rewardmost/2/?state=quota | https://dori297.github.io/mock_missions/rewardmost/2/?state=already |
+| 3 | rewardspace | https://dori297.github.io/mock_missions/rewardspace/3/?state=closed | https://dori297.github.io/mock_missions/rewardspace/3/?state=quota | https://dori297.github.io/mock_missions/rewardspace/3/?state=already |
+| 4 | crescendo | https://dori297.github.io/mock_missions/crescendo/4/?state=closed | https://dori297.github.io/mock_missions/crescendo/4/?state=quota | https://dori297.github.io/mock_missions/crescendo/4/?state=already |
+| 5 | crescendo | https://dori297.github.io/mock_missions/crescendo/5/?state=closed | https://dori297.github.io/mock_missions/crescendo/5/?state=quota | https://dori297.github.io/mock_missions/crescendo/5/?state=already |
+| 6 | crescendo | https://dori297.github.io/mock_missions/crescendo/6/?state=closed | https://dori297.github.io/mock_missions/crescendo/6/?state=quota | https://dori297.github.io/mock_missions/crescendo/6/?state=already |
+| 7 | cashplanbv | https://dori297.github.io/mock_missions/cashplanbv/7/?state=closed | https://dori297.github.io/mock_missions/cashplanbv/7/?state=quota | https://dori297.github.io/mock_missions/cashplanbv/7/?state=already |
+| 8 | cashplanbv | https://dori297.github.io/mock_missions/cashplanbv/8/?state=closed | https://dori297.github.io/mock_missions/cashplanbv/8/?state=quota | https://dori297.github.io/mock_missions/cashplanbv/8/?state=already |
+| 9 | luckio | https://dori297.github.io/mock_missions/luckio/9/?state=closed | https://dori297.github.io/mock_missions/luckio/9/?state=quota | https://dori297.github.io/mock_missions/luckio/9/?state=already |
+| 10 | rewardspace | https://dori297.github.io/mock_missions/rewardspace/10/?state=closed | https://dori297.github.io/mock_missions/rewardspace/10/?state=quota | https://dori297.github.io/mock_missions/rewardspace/10/?state=already |
+| 11 | rewardlab | https://dori297.github.io/mock_missions/rewardlab/11/?state=closed | https://dori297.github.io/mock_missions/rewardlab/11/?state=quota | https://dori297.github.io/mock_missions/rewardlab/11/?state=already |
+| 12 | toktokquiz | https://dori297.github.io/mock_missions/toktokquiz/12/?state=closed | https://dori297.github.io/mock_missions/toktokquiz/12/?state=quota | https://dori297.github.io/mock_missions/toktokquiz/12/?state=already |
+| 13 | jsolcompany | https://dori297.github.io/mock_missions/jsolcompany/13/?state=closed | https://dori297.github.io/mock_missions/jsolcompany/13/?state=quota | https://dori297.github.io/mock_missions/jsolcompany/13/?state=already |
+| 14 | jsolcompany | https://dori297.github.io/mock_missions/jsolcompany/14/?state=closed | https://dori297.github.io/mock_missions/jsolcompany/14/?state=quota | https://dori297.github.io/mock_missions/jsolcompany/14/?state=already |
+| 15 | rewardmost | https://dori297.github.io/mock_missions/rewardmost/15/?state=closed | https://dori297.github.io/mock_missions/rewardmost/15/?state=quota | https://dori297.github.io/mock_missions/rewardmost/15/?state=already |
+| 16 | rewardmost | https://dori297.github.io/mock_missions/rewardmost/16/?state=closed | https://dori297.github.io/mock_missions/rewardmost/16/?state=quota | https://dori297.github.io/mock_missions/rewardmost/16/?state=already |
+| 17 | rewardlab | https://dori297.github.io/mock_missions/rewardlab/17/?state=closed | https://dori297.github.io/mock_missions/rewardlab/17/?state=quota | https://dori297.github.io/mock_missions/rewardlab/17/?state=already |
+| 18 | rewardmost | https://dori297.github.io/mock_missions/rewardmost/18/?state=closed | https://dori297.github.io/mock_missions/rewardmost/18/?state=quota | https://dori297.github.io/mock_missions/rewardmost/18/?state=already |
+| 19 | crescendo | https://dori297.github.io/mock_missions/crescendo/19/?state=closed | https://dori297.github.io/mock_missions/crescendo/19/?state=quota | https://dori297.github.io/mock_missions/crescendo/19/?state=already |
+| 20 | rewardlab | https://dori297.github.io/mock_missions/rewardlab/20/?state=closed | https://dori297.github.io/mock_missions/rewardlab/20/?state=quota | https://dori297.github.io/mock_missions/rewardlab/20/?state=already |
+| 21 | rewardmost | https://dori297.github.io/mock_missions/rewardmost/21/?state=closed | https://dori297.github.io/mock_missions/rewardmost/21/?state=quota | https://dori297.github.io/mock_missions/rewardmost/21/?state=already |
+| 22 | quizclick | https://dori297.github.io/mock_missions/quizclick/22/?state=closed | https://dori297.github.io/mock_missions/quizclick/22/?state=quota | https://dori297.github.io/mock_missions/quizclick/22/?state=already |
+| 23 | rewardmost | https://dori297.github.io/mock_missions/rewardmost/23/?state=closed | https://dori297.github.io/mock_missions/rewardmost/23/?state=quota | https://dori297.github.io/mock_missions/rewardmost/23/?state=already |
+| 24 | keywordquiz | https://dori297.github.io/mock_missions/keywordquiz/24/?state=closed | https://dori297.github.io/mock_missions/keywordquiz/24/?state=quota | https://dori297.github.io/mock_missions/keywordquiz/24/?state=already |
+| 25 | jsolcompany | https://dori297.github.io/mock_missions/jsolcompany/25/?state=closed | https://dori297.github.io/mock_missions/jsolcompany/25/?state=quota | https://dori297.github.io/mock_missions/jsolcompany/25/?state=already |
+| 26 | toktokquiz | https://dori297.github.io/mock_missions/toktokquiz/26/?state=closed | https://dori297.github.io/mock_missions/toktokquiz/26/?state=quota | https://dori297.github.io/mock_missions/toktokquiz/26/?state=already |
+| 27 | rewardmost | https://dori297.github.io/mock_missions/rewardmost/27/?state=closed | https://dori297.github.io/mock_missions/rewardmost/27/?state=quota | https://dori297.github.io/mock_missions/rewardmost/27/?state=already |
+| 28 | quizclick | https://dori297.github.io/mock_missions/quizclick/28/?state=closed | https://dori297.github.io/mock_missions/quizclick/28/?state=quota | https://dori297.github.io/mock_missions/quizclick/28/?state=already |
+| 29 | rewardlab | https://dori297.github.io/mock_missions/rewardlab/29/?state=closed | https://dori297.github.io/mock_missions/rewardlab/29/?state=quota | https://dori297.github.io/mock_missions/rewardlab/29/?state=already |
+| 30 | keywordquiz | https://dori297.github.io/mock_missions/keywordquiz/30/?state=closed | https://dori297.github.io/mock_missions/keywordquiz/30/?state=quota | https://dori297.github.io/mock_missions/keywordquiz/30/?state=already |
+
+| 번호 | 플랫폼 | `?state=closed_after_copy` |
+|---|---|---|
+| 3 | rewardspace | https://dori297.github.io/mock_missions/rewardspace/3/?state=closed_after_copy |
+| 10 | rewardspace | https://dori297.github.io/mock_missions/rewardspace/10/?state=closed_after_copy |

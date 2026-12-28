@@ -1,6 +1,9 @@
 /* 공통 모바일 게이트 스크립트 (모의 미션 30건 + decoy.html)
  * - 외부 요청/광고/추적/토큰 없음
  * - ?real_intent=1 일 때만 앱 실행 유도 버튼에 실제 intent:// 링크를 연결한다.
+ * - ?state=closed | closed_after_copy | quota | already | wrong 로 상태 토글
+ * - 정답 제출 성공 시 localStorage(mock_done_{platform}_{id}) 기록 → 재진입 시 "이미 참여" 화면
+ * - ?reset=1 또는 화면의 초기화 버튼으로 상태 리셋
  */
 (function () {
   "use strict";
@@ -116,15 +119,28 @@
     }
   };
 
+  var STATE_LABELS = {
+    done: "성공(완료)",
+    already: "이미 참여",
+    closed: "선착순 마감",
+    closed_after_copy: "복사 후 마감",
+    quota: "참여 인원 초과/한도",
+    wrong: "오답"
+  };
+
   function platformConfig(platform) {
     var cfg = Object.assign({}, DEFAULT_PLATFORM);
     if (PLATFORMS[platform]) cfg = Object.assign(cfg, PLATFORMS[platform]);
     return cfg;
   }
 
+  function queryParam(name) {
+    try { return new URLSearchParams(location.search).get(name); }
+    catch (e) { return null; }
+  }
+
   function isRealIntent() {
-    try { return new URLSearchParams(location.search).get("real_intent") === "1"; }
-    catch (e) { return false; }
+    return queryParam("real_intent") === "1";
   }
 
   function buildDecoyUrl(keyword, platform, missionId, realIntent) {
@@ -140,6 +156,12 @@
     return "intent://search.naver.com/search.naver?query=" + encodeURIComponent(keyword || "") +
       "#Intent;scheme=https;package=com.nhn.android.search;S.browser_fallback_url=" +
       encodeURIComponent(fallbackUrl) + ";end";
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
   /* ---------- 공용 토스트 ---------- */
@@ -179,7 +201,170 @@
     document.body.appendChild(modal);
   }
 
-  /* ---------- 미션 페이지 ---------- */
+  /* =========================================================
+   * 플랫폼별 제출 후 / 상태 화면 (실제 완료 스냅샷 기반)
+   * ========================================================= */
+
+  // 모의 상태 표시줄 공통 마크업
+  function stateBar(tagKind, extra) {
+    var label = STATE_LABELS[tagKind] || tagKind;
+    return (
+      '<div class="mock-state-bar">' +
+        '<span class="mock-state-tag">모의 상태: <b>' + esc(tagKind) + '</b> · ' + esc(label) +
+          (extra ? ' · ' + esc(extra) : '') + '</span>' +
+        '<span class="mock-state-actions">' +
+          '<button type="button" class="mock-reset-btn" data-mock-reset="1">상태 초기화</button>' +
+          '<a class="mock-list-link" href="../../">← 목록으로</a>' +
+        '</span>' +
+      '</div>'
+    );
+  }
+
+  // jsolcompany: 인라인 전체 화면 (mp-status)
+  function jsolIcon(cls) {
+    if (cls === "good") {
+      return '<svg class="mp-status-icon good" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><path d="M14 25l7 7 14-15"></path></svg>';
+    }
+    if (cls === "bad") {
+      return '<svg class="mp-status-icon bad" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><path d="M17 17l14 14M31 17L17 31"></path></svg>';
+    }
+    if (cls === "warn") {
+      return '<svg class="mp-status-icon warn" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><path d="M24 14v13"></path><circle cx="24" cy="34" r="2.4" fill="currentColor" stroke="none"></circle></svg>';
+    }
+    return '<svg class="mp-status-icon info" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"></circle><path d="M24 21v13"></path><circle cx="24" cy="14.5" r="2.4" fill="currentColor" stroke="none"></circle></svg>';
+  }
+
+  function jsolPage(kind, title, text) {
+    return (
+      '<main class="mp mp-center jsol-state">' +
+        '<section class="mp-status">' +
+          jsolIcon(kind === "done" ? "good" : kind === "already" ? "info" : kind === "closed" ? "warn" : "bad") +
+          '<h1>' + esc(title) + '</h1>' +
+          '<p>' + esc(text) + '</p>' +
+          '<p class="mp-status-back">뒤로 가기나 화면 위 닫기(X)로 앱에 돌아가 주세요.</p>' +
+        '</section>' +
+        stateBar(kind) +
+      '</main>'
+    );
+  }
+
+  // rewardmost: 다크 전체 화면 + 모달
+  function rmPage(kind, title, sub, withTrophy) {
+    var trophy = withTrophy
+      ? '<svg class="rm-trophy" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M4 22h16"></path><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 16 20.24 16 22"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path></svg>'
+      : '';
+    return (
+      '<main class="rm-page rm-kind-' + esc(kind) + '">' +
+        '<div class="rm-anim" aria-hidden="true">' + (kind === "done" ? "🎉" : kind === "already" ? "✓" : "!") + '</div>' +
+        '<div class="rm-title-row"><h2 class="rm-title">' + esc(title) + '</h2>' + trophy + '</div>' +
+        '<p class="rm-sub">' + esc(sub) + '</p>' +
+        '<button type="button" class="rm-btn" data-rm-close="1">' +
+          '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>' +
+          ' 창 닫기</button>' +
+        stateBar(kind) +
+      '</main>'
+    );
+  }
+
+  // rewardspace: 카드 인라인
+  function rsPage(kind, kicker, title, line1, line2, btnLabel, small) {
+    var icon = kind === "done" ? "✓" : kind === "closed" || kind === "closed_after_copy" ? "!" : kind === "quota" ? "!" : "✓";
+    var btnDisabled = (kind === "closed" || kind === "closed_after_copy") ? " disabled" : "";
+    return (
+      '<main class="rs-page rs-kind-' + esc(kind) + '">' +
+        '<section class="rs-card">' +
+          '<div class="rs-check" aria-hidden="true">' + icon + '</div>' +
+          '<p class="rs-kicker">' + esc(kicker) + '</p>' +
+          '<h1 class="rs-title">' + esc(title) + '</h1>' +
+          '<p class="rs-text">' + esc(line1) + '</p>' +
+          (line2 ? '<p class="rs-text rs-text-gap">' + esc(line2) + '</p>' : '') +
+          '<button type="button" class="rs-btn"' + btnDisabled + ' data-rs-close="1">' + esc(btnLabel) + '</button>' +
+          '<p class="rs-small">' + esc(small) + '</p>' +
+        '</section>' +
+        stateBar(kind) +
+      '</main>'
+    );
+  }
+
+  // 공통 모달 (플랫폼 클래스별 스타일)
+  function simpleModal(platform, kind, opts) {
+    var cls = "st-modal st-" + platform + "-modal st-kind-" + kind;
+    return (
+      '<div class="' + cls + '" role="dialog" aria-modal="true">' +
+        '<div class="st-backdrop" data-st-close="1"></div>' +
+        '<div class="st-box">' +
+          (opts.x ? '<button type="button" class="st-x" aria-label="닫기" data-st-close="1">×</button>' : '') +
+          (opts.art ? '<div class="st-art" aria-hidden="true">' + opts.art + '</div>' : '') +
+          '<div class="st-title">' + (opts.titleHtml || esc(opts.title)) + '</div>' +
+          '<div class="st-sub">' + (opts.subHtml || esc(opts.sub)) + '</div>' +
+          '<div class="st-actions"><button type="button" class="st-btn" data-st-close="1">' + esc(opts.button || "확인") + '</button></div>' +
+          '<div class="st-tag">모의 상태: ' + esc(kind) + (opts.tag ? ' · ' + esc(opts.tag) : '') + '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  // rewardlab 모달 (그라데이션 카드 + 상단 이미지 자리)
+  function rlModal(kind, title, sub, button) {
+    return (
+      '<div class="rl-modal st-modal st-kind-' + kind + '" role="dialog" aria-modal="true">' +
+        '<div class="st-backdrop" data-st-close="1"></div>' +
+        '<div class="rl-box">' +
+          '<div class="rl-art" aria-hidden="true">' + (kind === "done" ? "✓" : kind === "wrong" ? "✕" : "!") + '</div>' +
+          '<button type="button" class="rl-x" aria-label="닫기" data-st-close="1">×</button>' +
+          '<p class="rl-title">' + esc(title) + '</p>' +
+          '<p class="rl-sub">' + esc(sub) + '</p>' +
+          '<button type="button" class="rl-btn" data-st-close="1">' + esc(button) + '</button>' +
+          '<div class="rl-tag">모의 상태: ' + esc(kind) + '</div>' +
+        '</div>' +
+      '</div>'
+    );
+  }
+
+  // cashplanbv / luckio / toktokquiz / quizclick / keywordquiz 페이지형
+  function fullPage(platform, kind, inner) {
+    return '<main class="st-page st-' + platform + '-page st-kind-' + kind + '">' + inner + stateBar(kind) + '</main>';
+  }
+
+  function cbvPage(kind, title, text) {
+    return fullPage("cashplanbv", kind,
+      '<div class="cbv-coin" aria-hidden="true">' + (kind === "done" ? "₩" : "!") + '</div>' +
+      '<h1 class="cbv-title">' + esc(title) + '</h1>' +
+      '<p class="cbv-text">' + text + '</p>'
+    );
+  }
+
+  function lkPage(kind, title, sub) {
+    return fullPage("luckio", kind,
+      '<div class="lk-check" aria-hidden="true">' + (kind === "done" ? "✓" : "!") + '</div>' +
+      '<div class="lk-title">' + esc(title) + '</div>' +
+      (sub ? '<div class="lk-sub">' + esc(sub) + '</div>' : '')
+    );
+  }
+
+  function ttqPage(kind, title, text) {
+    return fullPage("toktokquiz", kind,
+      '<div class="ttq-box">' +
+        '<div class="ttq-icon" aria-hidden="true">' + (kind === "done" ? "✓" : "!") + '</div>' +
+        '<h1 class="ttq-title">' + esc(title) + '</h1>' +
+        '<p class="ttq-text">' + esc(text) + '</p>' +
+      '</div>'
+    );
+  }
+
+  function simplePage(platform, kind, title, sub, extra) {
+    return fullPage(platform, kind,
+      '<div class="sp-box">' +
+        '<h1 class="sp-title">' + esc(title) + '</h1>' +
+        (sub ? '<p class="sp-text">' + esc(sub) + '</p>' : '') +
+        (extra || '') +
+      '</div>'
+    );
+  }
+
+  /* =========================================================
+   * 미션 페이지
+   * ========================================================= */
   function initMission() {
     var dataEl = document.getElementById("mock-mission-data");
     if (!dataEl) return;
@@ -208,10 +393,357 @@
       tutorialDone: !guideModal,
       copied: false,
       unlocked: false,
-      appModalOpen: false
+      appModalOpen: false,
+      closedAfterCopy: false
     };
 
-    /* 문구/초기 상태 동기화 */
+    /* ---------- 상태(URL/localStorage) ---------- */
+    var storageKey = "mock_done_" + platform + "_" + DATA.id;
+    var stateParam = (queryParam("state") || "").toLowerCase();
+    var allowedStates = { closed: 1, closed_after_copy: 1, quota: 1, already: 1, wrong: 1 };
+    if (!allowedStates[stateParam]) stateParam = "";
+
+    function readMarker() {
+      try { return localStorage.getItem(storageKey); } catch (e) { return null; }
+    }
+    function writeMarker(value) {
+      try { localStorage.setItem(storageKey, value || String(Date.now())); } catch (e) {}
+    }
+    function clearMarker() {
+      try { localStorage.removeItem(storageKey); } catch (e) {}
+    }
+    function resetAndReload() {
+      clearMarker();
+      location.href = location.pathname;
+    }
+
+    // ?reset=1 → 기록 삭제 후 주소에서 reset만 제거
+    if (queryParam("reset") === "1") {
+      clearMarker();
+      try {
+        var u = new URL(location.href);
+        u.searchParams.delete("reset");
+        history.replaceState(null, "", u.pathname + (u.searchParams.toString() ? "?" + u.searchParams.toString() : "") + u.hash);
+      } catch (e) {}
+    }
+
+    var wrongCount = 0;
+    var stateRoot = null;
+
+    function clearStateRoot() {
+      if (stateRoot && stateRoot.parentNode) stateRoot.parentNode.removeChild(stateRoot);
+      stateRoot = null;
+    }
+    function mountState(html, opts) {
+      opts = opts || {};
+      clearStateRoot();
+      var wrap = document.createElement("div");
+      wrap.id = "mock-state-root";
+      wrap.innerHTML = html;
+      document.body.appendChild(wrap);
+      stateRoot = wrap;
+      if (opts.hideMission !== false) {
+        if (missionView) missionView.hidden = true;
+        if (doneView) doneView.hidden = true;
+        if (guideModal) guideModal.hidden = true;
+      }
+      bindStateActions(wrap);
+      if (opts.scroll !== false) window.scrollTo(0, 0);
+      return wrap;
+    }
+    function bindStateActions(root) {
+      Array.prototype.slice.call(root.querySelectorAll("[data-mock-reset]")).forEach(function (el) {
+        el.addEventListener("click", resetAndReload);
+      });
+      Array.prototype.slice.call(root.querySelectorAll("[data-st-close]")).forEach(function (el) {
+        el.addEventListener("click", function () {
+          var modal = el.closest ? el.closest(".st-modal") : null;
+          if (modal && typeof modal.__onClose === "function") modal.__onClose();
+        });
+      });
+      Array.prototype.slice.call(root.querySelectorAll("[data-rm-close], [data-rs-close]")).forEach(function (el) {
+        el.addEventListener("click", function () {
+          toast("모의 모드: 실제 앱처럼 창을 닫지 않습니다. (초기화 버튼으로 상태 리셋)");
+        });
+      });
+      var kqHome = root.querySelector("[data-kq-home]");
+      if (kqHome) kqHome.addEventListener("click", function () { toast("모의 모드: 홈으로 이동하지 않습니다."); });
+      var cbvBtns = root.querySelectorAll("[data-cbv-alt]");
+      Array.prototype.slice.call(cbvBtns).forEach(function (b) {
+        b.addEventListener("click", function () { toast("모의 모드: 대체 미션으로 이동하지 않습니다."); });
+      });
+      var kqNew = root.querySelector("[data-kq-newmission]");
+      if (kqNew) kqNew.addEventListener("click", function () { showAlready("", "two_wrong"); });
+    }
+
+    /* ---------- 플랫폼별 상태 화면 ---------- */
+
+    function showDone() {
+      if (platform === "jsolcompany") {
+        mountState(jsolPage("done", "정답이에요!", "리워드 적립은 앱에서 확인해 주세요. 적립까지 시간이 조금 걸릴 수 있어요."));
+      } else if (platform === "rewardmost") {
+        mountState(rmPage("done", "미션 완료!", "축하합니다!", true));
+      } else if (platform === "rewardspace") {
+        mountState(rsPage("done", "참여 완료", "미션 참여가 완료되었습니다.",
+          "정답 확인과 리워드 적립 요청이 정상적으로 처리되었습니다.",
+          "이 화면을 닫고 이전 화면으로 돌아가 주세요.", "창 닫기", "창이 닫히지 않으면 닫기 버튼을 이용해 주세요."));
+      } else if (platform === "crescendo") {
+        // 제출 직후 모달 "정답 입니다! / 리워드가 적립되었습니다." → 닫기 → "미션 완료! 정답을 맞추셨습니다."
+        var m = mountState(simpleModal("crescendo", "done", {
+          title: "정답 입니다!",
+          titleHtml: '<span class="cr-blue">정답 </span>입니다!',
+          sub: "리워드가 적립되었습니다.",
+          button: "닫기"
+        }), { hideMission: false });
+        m.querySelector(".st-modal").__onClose = function () {
+          mountState(fullPage("crescendo", "done",
+            '<div class="cr-done-box"><div class="cr-done-inline">미션 완료! 정답을 맞추셨습니다.</div></div>'));
+        };
+      } else if (platform === "cashplanbv") {
+        mountState(cbvPage("done", "미션을 성공했습니다!", "앱으로 돌아가<br>다른 미션을 참여해보세요."));
+      } else if (platform === "luckio") {
+        mountState(lkPage("done", "캠페인 참여 완료!", ""));
+      } else if (platform === "rewardlab") {
+        var rm = mountState(rlModal("done", "정답입니다!", "포인트가 곧 지급 돼요", "확인"), { hideMission: false });
+        rm.querySelector(".st-modal").__onClose = function () {
+          mountState(fullPage("rewardlab", "done", '<div class="rl-done-page">참여가 완료되었습니다.</div>'));
+        };
+      } else if (platform === "toktokquiz") {
+        mountState(ttqPage("done", "미션 성공!", "포인트가 지급되었어요!"));
+      } else if (platform === "quizclick") {
+        mountState(simplePage("quizclick", "done", "정답입니다!", "리워드가 지급되었어요."));
+      } else if (platform === "keywordquiz") {
+        mountState(simplePage("keywordquiz", "done", "미션 성공을 축하합니다!", ""));
+      } else {
+        mountState(jsolPage("done", "정답이에요!", "정답이 확인되었습니다."));
+      }
+    }
+
+    function showAlready(tagExtra, reason) {
+      var extra = tagExtra || (reason === "two_wrong" ? "오답 2회" : "");
+      if (platform === "jsolcompany") {
+        mountState(jsolPage("already", "이미 참여한 미션이에요", "같은 미션은 한 번만 참여할 수 있어요. 적립 내역은 앱에서 확인해 주세요."));
+      } else if (platform === "rewardmost") {
+        mountState(rmPage("already", "이미 참여한 미션입니다", "오늘 이미 참여한 캠페인입니다. 내일 다시 참여해보세요!", false));
+      } else if (platform === "rewardspace") {
+        mountState(rsPage("already", "이미 참여", "이미 참여한 미션입니다.",
+          "이 미션은 이미 참여가 완료되었습니다.", "다른 미션에 참여해 주세요.", "창 닫기", "창이 닫히지 않으면 닫기 버튼을 이용해 주세요."));
+      } else if (platform === "crescendo") {
+        mountState(fullPage("crescendo", "already", '<div class="cr-done-box"><p class="cr-403">이미 참여하셨거나 남은 미션이 없습니다.</p></div>'));
+      } else if (platform === "cashplanbv") {
+        mountState(cbvPage("already", "이미 참여한 미션입니다", "이미 시작한 미션이에요.<br>다른 미션을 참여해보세요."));
+      } else if (platform === "luckio") {
+        mountState(lkPage("already", "이미 참여한 캠페인입니다.", "다른 캠페인에 참여해 주세요."));
+      } else if (platform === "rewardlab") {
+        var rm = mountState(rlModal("already", "이미 참여한 미션이에요", "다른 미션으로 안내해드릴게요", "확인"));
+        rm.querySelector(".st-modal").__onClose = function () {
+          mountState(fullPage("rewardlab", "already", '<div class="rl-done-page">이미 참여한 미션입니다.</div>'));
+        };
+      } else if (platform === "toktokquiz") {
+        mountState(ttqPage("already", "이미 참여한 미션입니다", "앱으로 돌아가 다른 미션에 참여해 주세요."));
+      } else if (platform === "quizclick") {
+        mountState(simplePage("quizclick", "already", "이미 참여한 미션입니다", "다른 미션에 참여해 주세요."));
+      } else if (platform === "keywordquiz") {
+        mountState(simplePage("keywordquiz", "already", "이미 참여했습니다", "다른 미션을 참여해보세요."));
+      } else {
+        mountState(jsolPage("already", "이미 참여한 미션입니다", "이미 참여가 완료되었습니다."));
+      }
+      if (stateRoot) {
+        var tag = stateRoot.querySelector(".mock-state-tag");
+        if (tag && extra) tag.textContent = tag.textContent + " · " + extra;
+      }
+    }
+
+    function showQuota() {
+      if (platform === "jsolcompany") {
+        var jm = mountState(simpleModal("jsolcompany", "quota", { title: "참여 인원 초과", sub: "인원이 초과되었습니다!", button: "닫기" }), { hideMission: false });
+        jm.querySelector(".st-modal").__onClose = function () { clearStateRoot(); };
+      } else if (platform === "rewardmost") {
+        var m = mountState(simpleModal("rewardmost", "quota", { title: "참여 제한", sub: "일일 한도 초과", button: "확인" }), { hideMission: false });
+        m.querySelector(".st-modal").__onClose = function () { clearStateRoot(); };
+      } else if (platform === "rewardspace") {
+        mountState(rsPage("quota", "적립 요청 종료", "오늘 기기 리워드 한도를 모두 사용했습니다.",
+          "이 요청은 실패로 확정되었으며 다시 제출할 필요가 없습니다.", "", "창 닫기", "창이 닫히지 않으면 닫기 버튼을 이용해 주세요."));
+      } else if (platform === "crescendo") {
+        var cm = mountState(simpleModal("crescendo", "quota", { title: "참여 인원 초과", sub: "인원이 초과되었습니다!", button: "닫기" }), { hideMission: false });
+        cm.querySelector(".st-modal").__onClose = function () { clearStateRoot(); };
+      } else if (platform === "cashplanbv") {
+        var cbm = mountState(simpleModal("cashplanbv", "quota", { title: "참여 인원 초과", sub: "인원이 초과되었습니다!", button: "닫기" }), { hideMission: false });
+        cbm.querySelector(".st-modal").__onClose = function () { clearStateRoot(); };
+      } else if (platform === "luckio") {
+        var lm = mountState(simpleModal("luckio", "quota", { title: "참여 인원 초과", sub: "인원이 초과되었습니다!", button: "확인" }), { hideMission: false });
+        lm.querySelector(".st-modal").__onClose = function () { clearStateRoot(); };
+      } else if (platform === "rewardlab") {
+        var rlm = mountState(rlModal("quota", "참여 인원 초과", "인원이 초과되었습니다!", "확인"), { hideMission: false });
+        rlm.querySelector(".st-modal").__onClose = function () { clearStateRoot(); };
+      } else if (platform === "toktokquiz") {
+        var tm = mountState(simpleModal("toktokquiz", "quota", { title: "참여 인원 초과", sub: "인원이 초과되었습니다!", button: "확인" }), { hideMission: false });
+        tm.querySelector(".st-modal").__onClose = function () { clearStateRoot(); };
+      } else if (platform === "quizclick") {
+        mountState(simplePage("quizclick", "quota", "오늘 참여 가능한 미션이 모두 소진되었습니다.", "내일 다시 참여해 주세요."));
+      } else if (platform === "keywordquiz") {
+        var km = mountState(simpleModal("keywordquiz", "quota", { title: "미션 실패", sub: "해당 미션은 금일 선착순 마감되었습니다.", button: "확인" }), { hideMission: false });
+        km.querySelector(".st-modal").__onClose = function () { clearStateRoot(); };
+      } else {
+        mountState(jsolPage("quota", "참여 인원 초과", "인원이 초과되었습니다!"));
+      }
+    }
+
+    function showClosed(afterCopy) {
+      if (platform === "jsolcompany") {
+        mountState(jsolPage("closed", "오늘은 더 참여할 수 없어요", "하루에 참여할 수 있는 미션 수를 모두 채웠어요. 내일 다시 참여해 주세요."));
+      } else if (platform === "rewardmost") {
+        var m = mountState(simpleModal("rewardmost", "closed", {
+          title: "오늘의 미션이 마감되었습니다",
+          sub: "일일 참여 한도가 모두 소진되었습니다. 내일 다시 도전해보세요!",
+          button: "확인"
+        }));
+        m.querySelector(".st-modal").__onClose = function () {};
+      } else if (platform === "rewardspace") {
+        mountState(rsPage("closed", "마감", "방금 마감된 미션입니다.",
+          "다른 미션에 참여해 주세요.", "", "복사완료", "선착순 마감된 미션입니다. 다시 참여할 수 없습니다."));
+      } else if (platform === "crescendo") {
+        mountState(fullPage("crescendo", "closed",
+          '<div class="cr-done-box"><p class="cr-403">이미 참여하셨거나 남은 미션이 없습니다.</p>' +
+          '<p class="cr-403-sub">선착순으로 마감된 미션입니다.</p></div>'));
+      } else if (platform === "cashplanbv") {
+        var cbm = mountState(
+          '<div class="st-modal st-cashplanbv-modal st-kind-closed cbv-closed-modal" role="dialog" aria-modal="true">' +
+            '<div class="st-backdrop"></div>' +
+            '<div class="st-box cbv-modal-box">' +
+              '<h3 class="cbv-modal-title">아쉽게도 이 미션은 마감됐어요</h3>' +
+              '<p class="cbv-modal-text">같은 유형의 대체 미션을 준비했어요.</p>' +
+              '<div class="cbv-alt-list">' +
+                '<div class="cbv-alt-card"><span class="cbv-alt-badge">마감</span>모의 대체 미션 1</div>' +
+                '<div class="cbv-alt-card"><span class="cbv-alt-badge">마감</span>모의 대체 미션 2</div>' +
+                '<div class="cbv-alt-card"><span class="cbv-alt-badge">마감</span>모의 대체 미션 3</div>' +
+              '</div>' +
+              '<div class="cbv-modal-actions">' +
+                '<button type="button" class="cbv-btn primary" data-cbv-alt="1">이 미션으로 이동</button>' +
+                '<button type="button" class="cbv-btn" data-cbv-alt="1">다른 미션 보러 가기</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cbv-page cbv-page-dim">' + stateBar("closed") + '</div>'
+        );
+      } else if (platform === "luckio") {
+        mountState(lkPage("closed", "캠페인이 종료되었어요.", "다른 캠페인에 참여해 주세요."));
+      } else if (platform === "rewardlab") {
+        var rlm = mountState(rlModal("closed", "미션이 마감되었어요", "선착순 마감된 미션입니다. 다른 미션에 참여해 주세요.", "확인"));
+        rlm.querySelector(".st-modal").__onClose = function () {
+          mountState(fullPage("rewardlab", "closed", '<div class="rl-done-page">마감된 미션입니다.</div>'));
+        };
+      } else if (platform === "toktokquiz") {
+        mountState(ttqPage("closed", "미션이 종료되었습니다", "앱으로 돌아가 다른 미션에 참여해 주세요."));
+      } else if (platform === "quizclick") {
+        mountState(simplePage("quizclick", "closed", "종료된 미션입니다", "선착순 마감된 미션입니다."));
+      } else if (platform === "keywordquiz") {
+        mountState(simplePage("keywordquiz", "closed", "모든 미션을 완료했습니다!",
+          "", '<button type="button" class="kq-home-btn" data-kq-home="1">홈으로 가기</button>'));
+      } else {
+        mountState(jsolPage("closed", "미션이 종료되었어요", "선착순 마감된 미션입니다."));
+      }
+      if (afterCopy && stateRoot) {
+        var tag = stateRoot.querySelector(".mock-state-tag");
+        if (tag) tag.textContent = tag.textContent + " · 복사 후 감지";
+        var kind = stateRoot.querySelector(".st-kind-closed, .rs-kind-closed, .st-kind-closed_after_copy");
+        if (kind) kind.classList.add("after-copy");
+      }
+    }
+
+    // rewardspace 전용: 복사 버튼 클릭 후 마감 배너 (입력란 미생성·잠금 유지, 버튼 라벨은 원래대로 원복)
+    function showClosedAfterCopyBanner() {
+      if (platform === "rewardspace" && missionView) {
+        state.closedAfterCopy = true;
+        if (goBtn) goBtn.disabled = true;
+        if (inputEl) inputEl.disabled = true;
+        if (resultEl) { resultEl.className = "result"; resultEl.textContent = ""; }
+        if (!document.getElementById("rs-closed-banner")) {
+          var banner = document.createElement("div");
+          banner.id = "rs-closed-banner";
+          banner.className = "rs-closed-banner";
+          banner.setAttribute("role", "alert");
+          banner.innerHTML =
+            '<strong>방금 마감된 미션입니다.</strong> 다른 미션에 참여해 주세요.' +
+            '<div class="mock-state-bar mock-state-bar-inline">' +
+              '<span class="mock-state-tag">모의 상태: <b>closed_after_copy</b> · 복사 후 마감</span>' +
+              '<span class="mock-state-actions">' +
+                '<button type="button" class="mock-reset-btn" data-mock-reset="1">상태 초기화</button>' +
+                '<a class="mock-list-link" href="../../">← 목록으로</a>' +
+              '</span>' +
+            '</div>';
+          missionView.insertBefore(banner, missionView.firstChild);
+          bindStateActions(banner);
+        }
+        toast("키워드가 복사되었습니다.");
+      } else {
+        showClosed(true);
+      }
+    }
+
+    function showWrongMessage(ans) {
+      if (platform === "jsolcompany") {
+        wrongCount += 1;
+        var remain = Math.max(0, 5 - wrongCount);
+        var m = mountState(simpleModal("jsolcompany", "wrong", {
+          title: "정답이 아니에요",
+          sub: "입력한 답이 정답과 달라요. 다시 확인해 주세요. (남은 기회 " + remain + "회 / 5회)",
+          button: "확인",
+          tag: "남은 기회 " + remain + "/5"
+        }), { hideMission: false });
+        m.querySelector(".st-modal").__onClose = function () { clearStateRoot(); focusInput(); };
+      } else if (platform === "rewardmost") {
+        var m2 = mountState(simpleModal("rewardmost", "wrong", { title: "아쉽네요!", sub: "정답이 일치하지 않습니다.", button: "다시 도전하기" }), { hideMission: false });
+        m2.querySelector(".st-modal").__onClose = function () { clearStateRoot(); focusInput(); };
+      } else if (platform === "rewardspace") {
+        if (resultEl) {
+          resultEl.className = "result err";
+          resultEl.textContent = "오답입니다. 다시 확인해 주세요. (입력: " + ans + ")";
+        }
+        if (inputEl) { inputEl.value = ""; focusInput(); }
+        toast("오답입니다. 다시 확인해 주세요.");
+      } else if (platform === "crescendo") {
+        var m3 = mountState(simpleModal("crescendo", "wrong", { title: "오답", sub: "다시 한 번 시도해보세요.", button: "닫기" }), { hideMission: false });
+        m3.querySelector(".st-modal").__onClose = function () { clearStateRoot(); focusInput(); };
+      } else if (platform === "cashplanbv") {
+        var m4 = mountState(simpleModal("cashplanbv", "wrong", { title: "오답입니다", sub: "다시 확인해 주세요.", button: "다시 도전하기" }), { hideMission: false });
+        m4.querySelector(".st-modal").__onClose = function () { clearStateRoot(); if (inputEl) inputEl.value = ""; focusInput(); };
+      } else if (platform === "luckio") {
+        if (resultEl) {
+          resultEl.className = "result err";
+          resultEl.textContent = "정답이 아니에요. 다시 확인해주세요.";
+        }
+        if (inputEl) { inputEl.value = ""; }
+        focusInput();
+      } else if (platform === "rewardlab") {
+        var m5 = mountState(rlModal("wrong", "오답입니다!", "다시 미션을 풀어주세요!", "확인"), { hideMission: false });
+        m5.querySelector(".st-modal").__onClose = function () { clearStateRoot(); if (inputEl) inputEl.value = ""; focusInput(); };
+      } else if (platform === "toktokquiz") {
+        var m6 = mountState(simpleModal("toktokquiz", "wrong", { title: "오답", sub: "다시 확인해 주세요.", button: "확인" }), { hideMission: false });
+        m6.querySelector(".st-modal").__onClose = function () { clearStateRoot(); focusInput(); };
+      } else if (platform === "quizclick") {
+        var m7 = mountState(simpleModal("quizclick", "wrong", { title: "틀렸어요!", sub: "다시 시도해 주세요.", button: "다시 시도" }), { hideMission: false });
+        m7.querySelector(".st-modal").__onClose = function () { clearStateRoot(); if (inputEl) inputEl.value = ""; focusInput(); };
+      } else if (platform === "keywordquiz") {
+        wrongCount += 1;
+        if (resultEl) {
+          var extra = wrongCount >= 2
+            ? ' <button type="button" class="kq-newmission-btn" data-kq-newmission="1">미션 새로받기</button>'
+            : '';
+          resultEl.className = "result err";
+          resultEl.innerHTML = '정답이 아닙니다' + extra;
+        }
+        var btn = resultEl ? resultEl.querySelector("[data-kq-newmission]") : null;
+        if (btn) btn.addEventListener("click", function () { showAlready("", "two_wrong"); });
+        if (inputEl) { inputEl.value = ""; }
+        focusInput();
+        toast("정답이 아닙니다");
+      } else {
+        if (resultEl) { resultEl.className = "result err"; resultEl.textContent = "오답입니다. 다시 확인해 주세요."; }
+      }
+    }
+
+    /* ---------- 문구/초기 상태 동기화 ---------- */
     if (copyBtn) copyBtn.textContent = cfg.copyVerb + " 복사하기";
     if (goBtn) goBtn.textContent = cfg.goLabel;
     if (skipBtn) skipBtn.textContent = cfg.skipLabel;
@@ -395,6 +927,21 @@
             if (p && typeof p.catch === "function") p.catch(function () {});
           } catch (e) { /* 클립보드 실패는 조용히 통과 */ }
         }
+        // ?state=closed_after_copy : 복사 클릭 순간 잠깐 "복사완료" → 라벨 원복 + 마감 배너 (입력란 미활성)
+        if (stateParam === "closed_after_copy") {
+          if (copyBtn.__busy) return;
+          copyBtn.__busy = true;
+          var origLabel = cfg.copyVerb + " 복사하기";
+          copyBtn.textContent = "복사완료";
+          copyBtn.disabled = true;
+          showClosedAfterCopyBanner();
+          setTimeout(function () {
+            copyBtn.textContent = origLabel;
+            copyBtn.disabled = false;
+            copyBtn.__busy = false;
+          }, 1200);
+          return;
+        }
         state.copied = true;
         if (goBtn) goBtn.disabled = false;
         if (resultEl) {
@@ -449,15 +996,22 @@
           if (resultEl) { resultEl.className = "result err"; resultEl.textContent = "정답을 입력해 주세요."; }
           return;
         }
+        // ?state=quota : 정오답 판정 전에 인원 초과/한도 응답
+        if (stateParam === "quota") {
+          showQuota();
+          return;
+        }
+        // ?state=wrong : 어떤 값이든 오답 피드백
+        if (stateParam === "wrong") {
+          showWrongMessage(ans);
+          return;
+        }
         if (isCorrect(ans)) {
+          writeMarker(JSON.stringify({ done: true, ts: Date.now(), platform: platform, id: DATA.id }));
           if (resultEl) { resultEl.className = "result ok"; resultEl.textContent = "정답이에요! (테스트 적립 완료)"; }
-          if (doneView && missionView) {
-            missionView.hidden = true;
-            doneView.hidden = false;
-            window.scrollTo(0, 0);
-          }
+          showDone();
         } else {
-          if (resultEl) { resultEl.className = "result err"; resultEl.textContent = "오답입니다. (입력: " + ans + ")"; }
+          showWrongMessage(ans);
         }
       });
     }
@@ -474,7 +1028,7 @@
 
     /* ---- history / bfcache 복귀 시 상태 동기화 ---- */
     function syncUi() {
-      if (guideModal) guideModal.hidden = state.tutorialDone;
+      if (guideModal && !stateRoot) guideModal.hidden = state.tutorialDone;
       if (goBtn) goBtn.disabled = !state.copied;
       if (inputEl) inputEl.disabled = !state.unlocked;
       if (appModal) appModal.hidden = !state.appModalOpen;
@@ -486,6 +1040,20 @@
       if (appBanner) appBanner.hidden = true;
       syncUi();
     });
+
+    /* ---------- 초기 상태 적용 ---------- */
+    if (stateParam === "already") {
+      showAlready();
+    } else if (stateParam === "closed") {
+      showClosed(false);
+    } else if (stateParam === "closed_after_copy") {
+      // 미션 화면 유지: 복사 버튼 클릭 시 마감 배너/화면
+    } else if (stateParam === "quota" || stateParam === "wrong") {
+      // 미션 화면 유지: 제출 시 해당 응답
+    } else if (readMarker()) {
+      // 정상 주소 재진입인데 이미 완료 기록이 있음 → "이미 참여" 화면
+      showAlready("", "reentry");
+    }
   }
 
   /* ---------- decoy.html : 모의 검색 결과 페이지 ---------- */

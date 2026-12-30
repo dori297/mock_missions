@@ -15,7 +15,7 @@
 | 7 | cashplanbv · `NAVER_PLACE_ATTRACTION_DISTANCE_QUIZ` (명소 걸음 수) | https://dori297.github.io/mock_missions/cashplanbv/7/ | https://is.gd/C1vAUJ | `1898` |
 | 8 | cashplanbv · `NAVER_PLACE_MENU_PRICE_QUIZ` (메뉴가격) | https://dori297.github.io/mock_missions/cashplanbv/8/ | https://is.gd/swK8mz | `19000` |
 | 9 | luckio · `find_n_shopping_tags` (쇼핑 태그) | https://dori297.github.io/mock_missions/luckio/9/ | https://is.gd/fT22m7 | `소형히터` |
-| 10 | rewardspace · `NEW_ALLDAY_LANDMARK` (두 번째 명소 도보) | https://dori297.github.io/mock_missions/rewardspace/10/ | https://is.gd/a5dB8H | `53655` |
+| 10 | rewardspace · `NEW_ALLDAY_LANDMARK` (두 번째 명소 도보) | https://dori297.github.io/mock_missions/rewardspace/10/ | https://is.gd/a5dB8H | `8600` |
 | 11 | rewardlab · `nshop_quiz` (상품번호 앞 5자리) | https://dori297.github.io/mock_missions/rewardlab/11/ | https://is.gd/z79yic | `12662` |
 | 12 | toktokquiz · `nshop_quiz` (상품번호 입력) | https://dori297.github.io/mock_missions/toktokquiz/12/ | https://is.gd/0pt3M5 | `91436398316` |
 | 13 | jsolcompany · `nplace_quiz2` (자전거 길찾기 km) | https://dori297.github.io/mock_missions/jsolcompany/13/ | https://is.gd/o19Ovm | `308` |

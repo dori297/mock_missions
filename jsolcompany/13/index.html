@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 플레이스 자전거 길찾기 맞히기 미션</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=4">
 </head>
 <body>
 <div id="guide-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -18,7 +18,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="jsolcompany" data-template="nplace_quiz2" data-mission-id="13">
-  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
+  <p class="option-note">기본 동작: 앱 진입·앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(<code>?real_intent=1</code> 호환). 모의 동작만 하려면 <code>?no_intent=1</code>. 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">jsolcompany · nplace_quiz2 (bike)</div>
   <h1>[테스트] 자전거 거리 맞히기</h1>
   <div class="box">
@@ -38,7 +38,7 @@
     </ol>
   </div>
   <button id="copy-btn" type="button" class="btn secondary">검색어 복사하기</button>
-  <button id="go-btn" type="button" class="btn outline" disabled>미션 하러 가기</button>
+  <a id="go-btn" class="btn outline" role="button" aria-disabled="true">미션 하러 가기</a>
   <input id="answer-input" type="text" placeholder="예: 3.4" disabled>
   <button id="submit-btn" type="button" class="btn primary">정답 확인</button>
   <div id="result" class="result"></div>
@@ -56,6 +56,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "13", "platform": "jsolcompany", "template": "nplace_quiz2", "mission_type": "bike", "title": "[테스트] 플레이스 자전거 길찾기 맞히기 미션", "masked_place": "휴대○성지", "full_place": "휴대폰성지", "category": "휴대폰", "keyword": "용이동 안성휴대폰 가격", "question": "자전거 길찾기 추천 길의 거리(km) 입력", "hint": "출발지를 그대로 넣어야 정답. 3.4km는 3.4만 입력 (1km 미만이면 m 정수로 입력)", "route_text": "생기자리공원(경기 평택시 용이동) → 휴대○성지", "answer": "308", "accept": ["308"]}</script>
-<script src="../../assets/mock-gates.js?v=3" defer></script>
+<script src="../../assets/mock-gates.js?v=4" defer></script>
 </body>
 </html>

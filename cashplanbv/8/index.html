@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 네이버 플레이스 메뉴가격</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=4">
 </head>
 <body>
 <div id="guide-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -18,7 +18,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="cashplanbv" data-template="NAVER_PLACE_MENU_PRICE_QUIZ" data-mission-id="8">
-  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
+  <p class="option-note">기본 동작: 앱 진입·앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(<code>?real_intent=1</code> 호환). 모의 동작만 하려면 <code>?no_intent=1</code>. 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">cashplanbv · NAVER_PLACE_MENU_PRICE_QUIZ</div>
   <h1>[테스트] 네이버 플레이스 메뉴가격</h1>
   <div class="box">
@@ -37,7 +37,7 @@
     <div class="note">! 부정행위 시, 포인트 몰수 및 서비스 이용 제한</div>
   </div>
   <button id="copy-btn" type="button" class="btn secondary">키워드 복사하기</button>
-  <button id="go-btn" type="button" class="btn outline" disabled>미션 하러 가기</button>
+  <a id="go-btn" class="btn outline" role="button" aria-disabled="true">미션 하러 가기</a>
   <input id="answer-input" type="text" placeholder="정답을 입력해주세요" disabled>
   <button id="submit-btn" type="button" class="btn primary">제출</button>
   <div id="result" class="result"></div>
@@ -55,6 +55,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "8", "platform": "cashplanbv", "template": "NAVER_PLACE_MENU_PRICE_QUIZ", "mission_type": "menu_price", "title": "[테스트] 네이버 플레이스 메뉴가격", "masked_place": "이○ ○○○○○○골", "full_place": "이도 파김치장어전골", "category": "장어,먹장어요리", "keyword": "강화도 생방송투데이 장어", "question": "‘장어 튀김 250g (반마리)’ 가격 — '장어 튀김 250g (반마리)' 메뉴의 가격을 정답으로 입력해주세요. (숫자만 입력해주세요)", "hint": "키워드 검색 → 이○ ○○○○○○골 클릭 → 메뉴 탭 클릭 → '장어 튀김 250g (반마리)' 메뉴의 가격을 숫자만 입력해 제출합니다.", "route_text": "이○ ○○○○○○골(인천 강화군 선원면) · 메뉴 '장어 튀김 250g (반마리)'", "answer": "19000", "accept": ["19000", "19,000"]}</script>
-<script src="../../assets/mock-gates.js?v=3" defer></script>
+<script src="../../assets/mock-gates.js?v=4" defer></script>
 </body>
 </html>

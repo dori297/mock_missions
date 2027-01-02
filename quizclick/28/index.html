@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 퀴즈클릭 쇼핑 상품번호 미션</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=4">
 </head>
 <body>
 <div id="guide-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -18,7 +18,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="quizclick" data-template="nshop_quiz" data-mission-id="28">
-  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
+  <p class="option-note">기본 동작: 앱 진입·앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(<code>?real_intent=1</code> 호환). 모의 동작만 하려면 <code>?no_intent=1</code>. 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">quizclick · nshop_quiz</div>
   <h1>[테스트] 퀴즈클릭 쇼핑 상품번호 미션</h1>
   <div class="box">
@@ -35,7 +35,7 @@
     <div class="note">정확한 정답을 입력해야 포인트가 지급됩니다 · 정답은 한 번만 제출 가능합니다</div>
   </div>
   <button id="copy-btn" type="button" class="btn secondary">키워드 복사하기</button>
-  <button id="go-btn" type="button" class="btn outline" disabled>검색하러 가기</button>
+  <a id="go-btn" class="btn outline" role="button" aria-disabled="true">검색하러 가기</a>
   <input id="answer-input" type="text" placeholder="상품번호를 입력해 주세요" disabled>
   <button id="submit-btn" type="button" class="btn primary">정답 제출하기</button>
   <div id="result" class="result"></div>
@@ -53,6 +53,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "28", "platform": "quizclick", "template": "nshop_quiz", "mission_type": "shopping_quiz", "title": "[테스트] 퀴즈클릭 쇼핑 상품번호 미션", "masked_place": "초경량 캠핑 의자 접이식 릴렉스 체어 0000", "full_place": "초경량 캠핑 의자 접이식 릴렉스 체어 수납가방 포함", "category": "캠핑/레저>캠핑의자", "keyword": "캠핑 접이식 의자", "question": "상품번호를 입력해 주세요", "hint": "키워드 검색 → 미션 상품 클릭 → 구매 추가정보에서 상품번호를 확인해 입력", "route_text": "스마트스토어 상품 5371902846 (34,900원) · 상품번호 전체", "answer": "5371902846", "accept": ["5371902846"]}</script>
-<script src="../../assets/mock-gates.js?v=3" defer></script>
+<script src="../../assets/mock-gates.js?v=4" defer></script>
 </body>
 </html>

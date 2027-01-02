@@ -60,7 +60,7 @@ h1 { font-size: 17px; margin: 0 0 10px; line-height: 1.35; }
 .btn.primary { background: #2563eb; color: #fff; }
 .btn.secondary { background: #e5e7eb; color: #111; }
 .btn.outline { background: #fff; color: #2563eb; border: 1px solid #2563eb; }
-.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:disabled, .btn.disabled, .btn[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 input {
   width: 100%;
   box-sizing: border-box;

@@ -20,7 +20,7 @@
 | [`assets/mock-gates.css`](./assets/mock-gates.css) · [`assets/mock-gates.js`](./assets/mock-gates.js) | 30건 공통 모바일 게이트 스타일·스크립트 |
 | [`SHORT_LINKS.md`](./SHORT_LINKS.md) | 단축링크·원본 URL·테스트 정답 정리표 |
 | [`short_links.txt`](./short_links.txt) | 단축주소 30개 (한 줄에 하나씩, 복붙용) |
-| [`short_links_real_intent.txt`](./short_links_real_intent.txt) | `?real_intent=1` 테스트용 단축주소 10개 (한 줄에 하나씩, 복붙용) |
+| [`short_links_real_intent.txt`](./short_links_real_intent.txt) | `?real_intent=1` 호환 단축주소 10개 (한 줄에 하나씩, 복붙용 / 2027-01-02부터 전 30건 기본 intent라 예전 호환용) |
 | [`short_links_closed.txt`](./short_links_closed.txt) | `?state=closed` 마감 단축주소 대표 10건 + rewardspace `?state=closed_after_copy` 1건 (한 줄에 하나씩, 복붙용) |
 | [`closed_links.txt`](./closed_links.txt) | 전 30건 `?state=closed` / `?state=quota` / `?state=already` (+ rewardspace `?state=closed_after_copy`) 전체 URL (복붙용) |
 | `<사이트>/<번호>/index.html` | 개별 모의 미션 페이지. 페이지 안 `#mock-mission-data` JSON에 `answer`·`accept` 값이 들어 있습니다. |
@@ -32,15 +32,24 @@
 | 플랫폼 | 게이트 흐름 |
 |---|---|
 | jsolcompany (#01·13·14·25) | 1단계 안내 모달(`건너뛰고 시작`/×) → `검색어 복사하기` 클릭 시 입력란 활성화 → `미션 하러 가기`(보조) 클릭 시 새 탭 + 앱 실행 유도 배너 |
-| rewardmost (#02·15·16·18·21·23·27) | 안내 모달(`건너뛰기`/×) → `검색어 복사하기` → `미션 하러 가기` 버튼 활성화 → 클릭 시 새 탭 + 앱 실행 유도 모달(`네이버 앱으로 이동`/`취소`/`웹에서 계속`) + 입력란 활성화 |
+| rewardmost (#02·15·16·18·21·23·27) | 안내 모달(`건너뛰고 시작`/×) → `검색어 복사하기` → `미션 하러 가기` 버튼 활성화 → 클릭 시 새 탭 + 앱 실행 유도 모달(`네이버 앱으로 이동`/`취소`/`웹에서 계속`) + 입력란 활성화 |
 | rewardspace (#03·10) · rewardlab (#11·17·20·29) · toktokquiz (#12·26) · cashplanbv (#07·08) · luckio (#09) | 안내 모달(`건너뛰기`) → `키워드 복사하기` → `미션 하러 가기` → 새 탭 + 앱 실행 유도 모달 → 입력란 활성화 |
 | quizclick (#22·28) · keywordquiz (#24·30) | 안내 모달 → `키워드 복사하기` → `검색하러 가기` 선클릭 필수 → 새 탭 + 앱 실행 유도 모달 → 입력란 활성화 |
-| crescendo (#04·05·06·19) | 3단계 튜토리얼(`다음 →`/`건너뛰기`/×) → `키워드 복사하기` → `미션 시작하기` → 새 탭 + 앱 실행 유도 모달(`네이버 앱에서 열기`/`취소`/`웹에서 계속하기`) → 입력란 활성화 |
+| crescendo (#04·05·06·19) | 3단계 튜토리얼(`다음 →`/`건너뛰기`/×) → `검색어 복사하기` → `미션 시작하기` → 새 탭 + 앱 실행 유도 모달(`네이버 앱에서 열기`/`취소`/`웹에서 계속하기`) → 입력란 활성화 |
 
-- 기본값은 외부 요청·실제 앱 실행 없이 모의 토스트/모달만 동작합니다.
-- 각 미션 페이지 주소 뒤에 `?real_intent=1`을 붙인 경우에만 앱 실행 유도 버튼에 실제 `intent://` 링크가 연결됩니다.
-- `decoy.html?q=<검색어>&platform=<사이트>&mission=<번호>` : 새 탭에 열리는 모의 검색 결과 페이지. 상단 "네이버 앱에서 보기 / 웹에서 계속" 배너, "원래 미션 탭으로 돌아가세요" 안내와 `window.close()` 시도 버튼이 있습니다.
+- **기본값으로 30건 모두 `intent://` 링크가 붙습니다.** 앱 진입 버튼(`#go-btn`, `<a href="intent://...">`)과 앱 실행 유도 모달·배너의 버튼 모두 모바일 실사이트처럼 실제 앱을 실행합니다. 외부 요청은 없고, 앱이 없으면 `S.browser_fallback_url`로 모의 `decoy.html`이 열립니다.
+- 실제 앱 실행 없이 모의 토스트/모달만 테스트하려면 `?no_intent=1`(또는 `?real_intent=0`)을 붙입니다. 예전 `?real_intent=1` 주소는 그대로 호환되며 기본값과 동일하게 동작합니다.
+- `decoy.html?q=<검색어>&platform=<사이트>&mission=<번호>&it=<map|search>` : 새 탭에 열리는 모의 검색 결과 페이지. `q` 대신 `keyword` 파라미터도 받습니다. 상단 "네이버 앱에서 보기 / 웹에서 계속" 배너(`?no_intent=1`이면 모의 모달), "원래 미션 탭으로 돌아가세요" 안내와 `window.close()` 시도 버튼이 있습니다.
 - 모바일 폭(≤600px)에서는 제출 버튼이 하단 고정 바가 되고 터치 영역은 44px 이상입니다. `navigator.clipboard` 실패는 조용히 통과하며, history/bfcache 복귀 시에도 게이트 상태가 유지됩니다.
+
+### `intent://` 동작 방식 (2027-01-02 정비)
+
+- 대상 앱은 미션 유형에 따라 갈립니다: 지도 계열(`jsolcompany`·`rewardspace`·`crescendo`의 findRoad/findBusStop/sv4·`cashplanbv`·`rewardmost` nplace_*·`rewardlab` nplace_*·`quizclick` NAVER_PLACE_*·`keywordquiz` NAVER_PLACE_*)은 **네이버 지도 앱**(`package=com.nhn.android.nmap`), 나머지 검색·쇼핑 계열은 **네이버 앱**(`package=com.nhn.android.search`).
+- 형식:
+  - 검색: `intent://search.naver.com/search.naver?query=<검색어>#Intent;scheme=https;package=com.nhn.android.search;S.browser_fallback_url=<decoy URL>;end`
+  - 지도: `intent://map.naver.com/p/search/<검색어>?query=<검색어>#Intent;scheme=https;package=com.nhn.android.nmap;S.browser_fallback_url=<decoy URL>;end`
+- 앱 진입 버튼(`#go-btn`)은 복사하기 클릭 후 활성화되며 `href`에 위 `intent://` URL이 들어갑니다(자동화가 `href`의 `query=`·`q=`에서 검색어를 추출할 수 있음). 앱 실행 유도 모달·배너·`decoy.html`의 "네이버 앱에서 보기" 버튼에도 같은 링크가 붙습니다.
+- `?state=...`·`?reset=1`·`?real_intent=1` 조합 호환은 그대로입니다(예: `?no_intent=1&state=closed`).
 
 ## 가상미션 목록 (30건)
 
@@ -121,7 +130,7 @@
 
 ## ?real_intent=1 테스트용 단축주소 (플랫폼별 대표 10건)
 
-원본 URL 뒤에 `?real_intent=1`을 붙인 주소(앱 실행 유도 버튼에 실제 `intent://` 링크가 연결되는 모드)의 단축주소입니다. 기존 30건 단축주소와 별개이며, 목록은 [`short_links_real_intent.txt`](./short_links_real_intent.txt)에도 있습니다.
+2026-12-27에 `?real_intent=1`을 붙여 발급한 호환용 단축주소 10건입니다. **2027-01-02 정비로 30건 전부 기본 `intent://`가 붙어 지금은 위 기본 단축주소와 동일하게 동작합니다**(기존 매핑은 그대로 유지). 목록은 [`short_links_real_intent.txt`](./short_links_real_intent.txt)에도 있습니다.
 
 | 번호 | 플랫폼 | 단축주소 | 테스트 정답 |
 |---|---|---|---|
@@ -153,7 +162,7 @@ https://is.gd/VMnOev
 
 ## 제출 후·마감·오류 상태 재현 (`?state=`)
 
-각 미션 주소 뒤에 `?state=` 파라미터를 붙여 플랫폼별 제출 후/마감/한도/오답 화면을 재현합니다. `?real_intent=1`과 함께 쓸 수 있습니다(예: `?real_intent=1&state=closed`).
+각 미션 주소 뒤에 `?state=` 파라미터를 붙여 플랫폼별 제출 후/마감/한도/오답 화면을 재현합니다. `?no_intent=1`·`?real_intent=1`과 함께 쓸 수 있습니다(예: `?no_intent=1&state=closed`).
 
 | 파라미터 | 동작 |
 |---|---|

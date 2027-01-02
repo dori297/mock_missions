@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 선착순 미션 - 자전거 길찾기</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=4">
 </head>
 <body>
 <div id="guide-modal" class="modal" data-tutorial-steps="3" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -22,7 +22,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="crescendo" data-template="fr5" data-mission-id="19">
-  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
+  <p class="option-note">기본 동작: 앱 진입·앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(<code>?real_intent=1</code> 호환). 모의 동작만 하려면 <code>?no_intent=1</code>. 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">crescendo · fr5</div>
   <h1>[테스트] 선착순 미션 - 자전거 길찾기</h1>
   <div class="box">
@@ -38,8 +38,8 @@
     </ol>
     <div class="note">※ 네이버 지도 앱이 다운로드 되어있는 상태여야 합니다.</div>
   </div>
-  <button id="copy-btn" type="button" class="btn secondary">키워드 복사하기</button>
-  <button id="go-btn" type="button" class="btn outline" disabled>미션 시작하기</button>
+  <button id="copy-btn" type="button" class="btn secondary">검색어 복사하기</button>
+  <a id="go-btn" class="btn outline" role="button" aria-disabled="true">미션 시작하기</a>
   <input id="answer-input" type="text" placeholder="정답을 입력해주세요" disabled>
   <button id="submit-btn" type="button" class="btn primary">정답 제출</button>
   <div id="result" class="result"></div>
@@ -58,6 +58,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "19", "platform": "crescendo", "template": "fr5", "mission_type": "bike_route", "title": "[테스트] 선착순 미션 - 자전거 길찾기", "masked_place": "해뜰분식 선릉점", "full_place": "해뜰분식 선릉점", "category": "음식점", "keyword": "선릉역 분식", "question": "선릉역에서 출발 시 가장 빠른 자전거 이동거리 (보이는 그대로!) 입력", "hint": "미션 장소를 선택한 뒤 [지도] 탭 → [지도앱으로 보기] → 도착 버튼을 클릭하고, 선릉역에서 출발 시 가장 빠른 자전거 이동거리를 보이는 그대로 입력합니다. (1.2km처럼 나오면 1.2 입력, 1km 미만은 m 정수)", "route_text": "선릉역 → 해뜰분식 선릉점", "answer": "1.2", "accept": ["1.2", "1.2km"]}</script>
-<script src="../../assets/mock-gates.js?v=3" defer></script>
+<script src="../../assets/mock-gates.js?v=4" defer></script>
 </body>
 </html>

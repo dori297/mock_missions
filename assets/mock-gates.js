@@ -1,6 +1,8 @@
 /* 공통 모바일 게이트 스크립트 (모의 미션 30건 + decoy.html)
  * - 외부 요청/광고/추적/토큰 없음
- * - ?real_intent=1 일 때만 앱 실행 유도 버튼에 실제 intent:// 링크를 연결한다.
+ * - 기본값으로 앱 진입 버튼·앱 실행 유도 버튼에 실제 intent:// 링크를 연결한다(실사이트 모바일과 동일).
+ * - ?no_intent=1 (또는 ?real_intent=0) 이면 실제 앱 실행 없이 모의 동작만 한다.
+ * - ?real_intent=1 은 이전 버전 호환용(기본값과 동일하게 동작).
  * - ?state=closed | closed_after_copy | quota | already | wrong 로 상태 토글
  * - 정답 제출 성공 시 localStorage(mock_done_{platform}_{id}) 기록 → 재진입 시 "이미 참여" 화면
  * - ?reset=1 또는 화면의 초기화 버튼으로 상태 리셋
@@ -39,7 +41,7 @@
     },
     rewardmost: {
       copyVerb: "검색어",
-      skipLabel: "건너뛰기",
+      skipLabel: "건너뛰고 시작",
       goLabel: "미션 하러 가기",
       goMode: "modal",
       unlockOn: "go",
@@ -106,7 +108,7 @@
       tutorial: false
     },
     crescendo: {
-      copyVerb: "키워드",
+      copyVerb: "검색어",
       skipLabel: "건너뛰기",
       goLabel: "미션 시작하기",
       goMode: "modal",
@@ -140,22 +142,48 @@
   }
 
   function isRealIntent() {
-    return queryParam("real_intent") === "1";
+    // ?no_intent=1 · ?real_intent=0 만 모의 동작. 기본은 실제 intent:// 발사.
+    if (queryParam("no_intent") === "1") return false;
+    if (queryParam("real_intent") === "0") return false;
+    return true;
   }
 
-  function buildDecoyUrl(keyword, platform, missionId, realIntent) {
+  // 미션 유형에 따른 앱 실행 대상: 지도 계열은 네이버 지도 앱(com.nhn.android.nmap), 나머지는 네이버 앱 검색(com.nhn.android.search)
+  function intentKindFor(platform, template) {
+    var p = String(platform || "");
+    var t = String(template || "");
+    if (p === "jsolcompany" || p === "rewardspace") return "map";
+    if (p === "crescendo") return t === "fr5" ? "search" : "map";
+    if (/^(nplace|NEW_ALLDAY|NAVER_PLACE)/i.test(t)) return "map";
+    if (/^(findRoad|findBusStop|sv4)$/i.test(t)) return "map";
+    return "search";
+  }
+
+  function buildDecoyUrl(keyword, platform, missionId, opts) {
+    opts = opts || {};
     var params = new URLSearchParams();
     params.set("q", keyword || "");
+    params.set("keyword", keyword || "");
     params.set("platform", platform || "");
     params.set("mission", String(missionId == null ? "" : missionId));
-    if (realIntent) params.set("real_intent", "1");
+    if (opts.intentType) params.set("it", opts.intentType);
+    if (opts.noIntent) params.set("no_intent", "1");
     return new URL("decoy.html?" + params.toString(), REPO_BASE).href;
   }
 
-  function buildIntentUrl(keyword, fallbackUrl) {
-    return "intent://search.naver.com/search.naver?query=" + encodeURIComponent(keyword || "") +
+  function buildIntentUrl(keyword, fallbackUrl, intentType) {
+    var encKw = encodeURIComponent(keyword == null ? "" : String(keyword));
+    var encFallback = encodeURIComponent(fallbackUrl || "");
+    if (intentType === "map") {
+      // 네이버 지도 앱: map.naver.com/p/search/<키워드> (+ query= 파라미터로 자동화·검색어 추출 호환)
+      return "intent://map.naver.com/p/search/" + encKw + "?query=" + encKw +
+        "#Intent;scheme=https;package=com.nhn.android.nmap;S.browser_fallback_url=" +
+        encFallback + ";end";
+    }
+    // 네이버 앱 검색: search.naver.com/search.naver?query=<키워드>
+    return "intent://search.naver.com/search.naver?query=" + encKw +
       "#Intent;scheme=https;package=com.nhn.android.search;S.browser_fallback_url=" +
-      encodeURIComponent(fallbackUrl) + ";end";
+      encFallback + ";end";
   }
 
   function esc(s) {
@@ -372,6 +400,9 @@
     var platform = DATA.platform || "";
     var cfg = platformConfig(platform);
     var realIntent = isRealIntent();
+    var intentKind = intentKindFor(platform, DATA.template);
+    var decoyUrl = buildDecoyUrl(DATA.keyword, platform, DATA.id, { intentType: intentKind, noIntent: !realIntent });
+    var intentUrl = buildIntentUrl(DATA.keyword, decoyUrl, intentKind);
 
     var missionView = document.getElementById("mission-view") || document.querySelector(".wrap[data-platform]");
     var doneView = document.getElementById("done-view");
@@ -655,7 +686,7 @@
     function showClosedAfterCopyBanner() {
       if (platform === "rewardspace" && missionView) {
         state.closedAfterCopy = true;
-        if (goBtn) goBtn.disabled = true;
+        setGoEnabled(false);
         if (inputEl) inputEl.disabled = true;
         if (resultEl) { resultEl.className = "result"; resultEl.textContent = ""; }
         if (!document.getElementById("rs-closed-banner")) {
@@ -743,14 +774,30 @@
       }
     }
 
+    /* ---------- 진입 버튼 활성/비활성 (button · a 공통) ---------- */
+    var isGoAnchor = !!(goBtn && goBtn.tagName === "A");
+    function setGoEnabled(enabled) {
+      if (!goBtn) return;
+      if (isGoAnchor) {
+        goBtn.setAttribute("aria-disabled", enabled ? "false" : "true");
+        if (enabled) goBtn.classList.remove("disabled"); else goBtn.classList.add("disabled");
+        if (enabled && realIntent) goBtn.setAttribute("href", intentUrl);
+        else goBtn.removeAttribute("href");
+      } else {
+        goBtn.disabled = !enabled;
+      }
+    }
+    function isGoEnabled() {
+      if (!goBtn) return false;
+      return isGoAnchor ? goBtn.getAttribute("aria-disabled") !== "true" : !goBtn.disabled;
+    }
+
     /* ---------- 문구/초기 상태 동기화 ---------- */
     if (copyBtn) copyBtn.textContent = cfg.copyVerb + " 복사하기";
     if (goBtn) goBtn.textContent = cfg.goLabel;
     if (skipBtn) skipBtn.textContent = cfg.skipLabel;
     if (inputEl) inputEl.disabled = true;
-    if (goBtn) goBtn.disabled = true;
-
-    var decoyUrl = buildDecoyUrl(DATA.keyword, platform, DATA.id, realIntent);
+    setGoEnabled(false);
 
     /* ---- 안내 모달 / 튜토리얼 ---- */
     function showGuideStep(index) {
@@ -805,7 +852,7 @@
         '<div class="modal-box app-modal">' +
           '<div class="app-modal-icon" aria-hidden="true">N</div>' +
           '<h3 id="app-launch-title"></h3>' +
-          '<p id="app-launch-desc">모바일에서는 네이버 앱으로 이어서 볼 수 있어요. 테스트 모드에서는 실제 앱을 실행하지 않습니다.</p>' +
+          '<p id="app-launch-desc"></p>' +
           '<div id="app-open-slot"></div>' +
           '<div class="modal-actions">' +
             '<button id="app-cancel-btn" type="button" class="btn secondary"></button>' +
@@ -815,6 +862,11 @@
       document.body.appendChild(appModal);
 
       appModal.querySelector("#app-launch-title").textContent = cfg.appTitle;
+      appModal.querySelector("#app-launch-desc").textContent = realIntent
+        ? (intentKind === "map"
+            ? "버튼을 누르면 네이버 지도 앱으로 이동합니다. 앱이 없으면 모의 검색 결과 페이지로 대체됩니다."
+            : "버튼을 누르면 네이버 앱으로 이동합니다. 앱이 없으면 모의 검색 결과 페이지로 대체됩니다.")
+        : "모의 모드(?no_intent=1)에서는 실제 앱을 실행하지 않습니다.";
       var cancelBtn = appModal.querySelector("#app-cancel-btn");
       var webBtn = appModal.querySelector("#app-web-btn");
       cancelBtn.textContent = cfg.appCancel;
@@ -835,7 +887,7 @@
         openBtn = document.createElement("a");
         openBtn.id = "app-open-btn";
         openBtn.className = "btn primary";
-        openBtn.href = buildIntentUrl(DATA.keyword, decoyUrl);
+        openBtn.href = intentUrl;
         openBtn.setAttribute("rel", "noopener");
       } else {
         openBtn = document.createElement("button");
@@ -844,7 +896,7 @@
         openBtn.className = "btn primary";
         openBtn.addEventListener("click", function () {
           closeAppModal();
-          toast("모의 모드: 실제 앱을 실행하지 않습니다. (?real_intent=1 옵션으로 실제 intent 테스트)");
+          toast("모의 모드: 실제 앱을 실행하지 않습니다. (기본은 실제 intent 실행 · ?no_intent=1 모의 동작)");
         });
       }
       openBtn.textContent = cfg.appOpen;
@@ -891,7 +943,7 @@
         openBtn = document.createElement("a");
         openBtn.id = "app-banner-open-btn";
         openBtn.className = "btn primary";
-        openBtn.href = buildIntentUrl(DATA.keyword, decoyUrl);
+        openBtn.href = intentUrl;
         openBtn.setAttribute("rel", "noopener");
       } else {
         openBtn = document.createElement("button");
@@ -899,7 +951,7 @@
         openBtn.type = "button";
         openBtn.className = "btn primary";
         openBtn.addEventListener("click", function () {
-          toast("모의 모드: 실제 앱을 실행하지 않습니다. (?real_intent=1 옵션으로 실제 intent 테스트)");
+          toast("모의 모드: 실제 앱을 실행하지 않습니다. (기본은 실제 intent 실행 · ?no_intent=1 모의 동작)");
         });
       }
       openBtn.textContent = cfg.appOpen;
@@ -943,7 +995,7 @@
           return;
         }
         state.copied = true;
-        if (goBtn) goBtn.disabled = false;
+        setGoEnabled(true);
         if (resultEl) {
           resultEl.className = "result";
           resultEl.textContent = cfg.copyVerb + "를 복사했습니다.";
@@ -957,8 +1009,12 @@
 
     /* ---- 미션 하러 가기 / 검색하러 가기 / 미션 시작하기 ---- */
     if (goBtn) {
-      goBtn.addEventListener("click", function () {
-        if (!state.copied) return;
+      goBtn.addEventListener("click", function (ev) {
+        if (!state.copied || !isGoEnabled()) {
+          ev.preventDefault();
+          return;
+        }
+        // default: <a href="intent://..."> 이면 브라우저가 그대로 앱 실행을 시도한다(모바일 실사이트와 동일).
         openDecoyTab();
         if (cfg.goMode === "banner") {
           if (!appBanner) buildAppBanner();
@@ -1029,7 +1085,7 @@
     /* ---- history / bfcache 복귀 시 상태 동기화 ---- */
     function syncUi() {
       if (guideModal && !stateRoot) guideModal.hidden = state.tutorialDone;
-      if (goBtn) goBtn.disabled = !state.copied;
+      setGoEnabled(state.copied);
       if (inputEl) inputEl.disabled = !state.unlocked;
       if (appModal) appModal.hidden = !state.appModalOpen;
     }
@@ -1059,10 +1115,12 @@
   /* ---------- decoy.html : 모의 검색 결과 페이지 ---------- */
   function initDecoy() {
     var params = new URLSearchParams(location.search);
-    var keyword = params.get("q") || "";
+    var keyword = params.get("q") || params.get("keyword") || "";
     var platform = params.get("platform") || "";
     var missionId = params.get("mission") || "";
-    var realIntent = params.get("real_intent") === "1";
+    // 기본은 미션 페이지와 같게 실제 intent:// 사용. ?no_intent=1 · ?real_intent=0 이면 모의 동작.
+    var realIntent = params.get("no_intent") !== "1" && params.get("real_intent") !== "0";
+    var intentKind = params.get("it") || intentKindFor(platform, "");
 
     var qEl = document.getElementById("decoy-q");
     var badgeEl = document.getElementById("decoy-mission-badge");
@@ -1121,7 +1179,8 @@
 
     var cleanUrl = new URL(location.href);
     cleanUrl.searchParams.delete("real_intent");
-    var intentUrl = buildIntentUrl(keyword, cleanUrl.href);
+    cleanUrl.searchParams.delete("no_intent");
+    var intentUrl = buildIntentUrl(keyword, cleanUrl.href, intentKind);
 
     if (openSlot) {
       var openBtn;
@@ -1137,7 +1196,7 @@
         openBtn.type = "button";
         openBtn.className = "btn primary";
         openBtn.addEventListener("click", function () {
-          showInfoModal("모의 모드", "실제 네이버 앱을 실행하지 않습니다. 주소 뒤에 ?real_intent=1 을 붙이면 이 버튼에 실제 intent:// 링크가 연결됩니다.");
+          showInfoModal("모의 모드", "실제 네이버 앱을 실행하지 않습니다. 기본값은 실제 intent://로 앱을 열고, ?no_intent=1 일 때만 이 모의 동작을 합니다.");
         });
       }
       openBtn.textContent = "네이버 앱에서 보기";

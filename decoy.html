@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>모의 검색 결과 페이지 (테스트용)</title>
-<link rel="stylesheet" href="./assets/mock-gates.css?v=3">
+<link rel="stylesheet" href="./assets/mock-gates.css?v=4">
 </head>
 <body data-page="decoy">
 <div class="wrap" id="decoy-root">
@@ -38,9 +38,9 @@
 
   <div class="decoy-footer">
     테스트·디버깅 전용 모의 페이지입니다. 실제 네이버 검색 결과·광고·추적·외부 요청이 없습니다.<br>
-    기본값은 모의 동작이며, 주소 뒤에 <code>?real_intent=1</code> 을 붙일 때만 "네이버 앱에서 보기" 버튼에 실제 <code>intent://</code> 링크가 연결됩니다.
+    기본값으로 "네이버 앱에서 보기" 버튼에 실제 <code>intent://</code> 링크가 연결됩니다(<code>?real_intent=1</code> 호환). 모의 동작만 하려면 <code>?no_intent=1</code>을 붙입니다.
   </div>
 </div>
-<script src="./assets/mock-gates.js?v=3" defer></script>
+<script src="./assets/mock-gates.js?v=4" defer></script>
 </body>
 </html>

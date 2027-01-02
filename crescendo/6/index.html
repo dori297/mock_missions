@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>[테스트] 선착순 미션 - 주변 정류장 URL 찾기</title>
-<link rel="stylesheet" href="../../assets/mock-gates.css?v=3">
+<link rel="stylesheet" href="../../assets/mock-gates.css?v=4">
 </head>
 <body>
 <div id="guide-modal" class="modal" data-tutorial-steps="3" role="dialog" aria-modal="true" aria-labelledby="guide-title">
@@ -22,7 +22,7 @@
   </div>
 </div>
 <div id="mission-view" class="wrap" data-platform="crescendo" data-template="sv4" data-mission-id="6">
-  <p class="option-note">테스트 옵션: <code>?real_intent=1</code> → 앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(기본값은 모의 동작). 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
+  <p class="option-note">기본 동작: 앱 진입·앱 실행 유도 버튼에 실제 <code>intent://</code> 링크 연결(<code>?real_intent=1</code> 호환). 모의 동작만 하려면 <code>?no_intent=1</code>. 상태 토글: <code>?state=closed</code> · <code>?state=closed_after_copy</code> · <code>?state=quota</code> · <code>?state=already</code> · <code>?state=wrong</code> (조합 가능). <code>?reset=1</code> 또는 화면의 상태 초기화 버튼으로 완료 기록 삭제.</p>
   <div class="badge">crescendo · sv4</div>
   <h1>[테스트] 선착순 미션 - 주변 정류장 URL 찾기</h1>
   <div class="box">
@@ -39,8 +39,8 @@
     </ol>
 
   </div>
-  <button id="copy-btn" type="button" class="btn secondary">키워드 복사하기</button>
-  <button id="go-btn" type="button" class="btn outline" disabled>미션 시작하기</button>
+  <button id="copy-btn" type="button" class="btn secondary">검색어 복사하기</button>
+  <a id="go-btn" class="btn outline" role="button" aria-disabled="true">미션 시작하기</a>
   <input id="answer-input" type="text" placeholder="정답을 입력해주세요" disabled>
   <button id="submit-btn" type="button" class="btn primary">정답 제출</button>
   <div id="result" class="result"></div>
@@ -59,6 +59,6 @@
   <a class="back" href="../../">← 목록으로</a>
 </div>
 <script type="application/json" id="mock-mission-data">{"id": "6", "platform": "crescendo", "template": "sv4", "mission_type": "nplace_save", "title": "[테스트] 선착순 미션 - 주변 정류장 URL 찾기", "masked_place": "해탄 선릉점", "full_place": "해탄 선릉점", "category": "음식점", "keyword": "대치동 오징어숙회", "question": "해탄 선릉점 저장 후 주변 정류장 URL을 제출해 주세요.", "hint": "키워드를 복사해 NAVER에서 검색 → 해탄 선릉점 클릭 → 저장하기(별표) → 공개 리스트에서 미션 장소를 한 번 더 클릭 → [지도] → [주변 정류장] → 주소창 터치 후 URL 복사(주소창은 화면 아래로 스크롤 시 표시).", "route_text": "place_id 1254425064 · 주변 정류장 URL", "answer": "https://m.place.naver.com/place/1254425064/location?filterType=%EC%97%85%EC%B2%B4&filter=transportation", "accept": ["https://m.place.naver.com/place/1254425064/location?filterType=%EC%97%85%EC%B2%B4&filter=transportation", "https://m.place.naver.com/place/1254425064/location?filterType=업체&filter=transportation"]}</script>
-<script src="../../assets/mock-gates.js?v=3" defer></script>
+<script src="../../assets/mock-gates.js?v=4" defer></script>
 </body>
 </html>
